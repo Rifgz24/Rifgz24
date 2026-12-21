@@ -1,20 +1,24 @@
-<svg width="370" height="178" viewBox="0 0 370 178" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TBDLER: TeraBox link resolver, folder browser, media player, and ZIP exporter built with Next.js and TypeScript.">
+<svg width="370" height="192" viewBox="0 0 370 192" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TBDLER: TeraBox link resolver, folder browser, media player, and ZIP exporter built with Next.js and TypeScript.">
   <title>TBDLER</title>
-  <rect x="6" y="6" width="360" height="168" rx="10" fill="#12151C" />
-  <rect x="2" y="2" width="360" height="168" rx="10" fill="#FFFFFF" stroke="#12151C" stroke-width="2" />
+  <!-- Unified outer backdrop frame -->
+  <rect x="7" y="7" width="358" height="180" rx="12" fill="#111114" />
+  <rect x="2" y="2" width="358" height="180" rx="12" fill="#FFF7D6" stroke="#111114" stroke-width="2.4" />
 
-  <path d="M2 12C2 6.477 6.477 2 12 2H352C357.523 2 362 6.477 362 12V38H2V12Z" fill="#FFF5D1" />
-  <line x1="2" y1="38" x2="362" y2="38" stroke="#12151C" stroke-width="1.6" />
+  <!-- Vivid solid cartridge header -->
+  <path d="M2 14C2 7.373 7.373 2 14 2H348C354.627 2 360 7.373 360 14V40H2V14Z" fill="#2CE59B" stroke="#111114" stroke-width="2.4" />
 
-  <rect x="14" y="9" width="76" height="20" rx="4" fill="#2CE59B" stroke="#12151C" stroke-width="1.3" />
-  <text x="52.0" y="22.5" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">LIVE APP</text>
+  <rect x="14" y="10" width="76" height="20" rx="4" fill="#111114" />
+  <text x="52.0" y="23.5" text-anchor="middle" fill="#2CE59B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">LIVE APP</text>
 
-  <text x="348" y="23" text-anchor="end" fill="#3E4656" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="10">TBDLER.VERCEL.APP</text>
+  <text x="346" y="24" text-anchor="end" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">TBDLER.VERCEL.APP</text>
 
-  <text x="16" y="68" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.4">TBDLER</text>
-  <text x="16" y="94" fill="#3E4656" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="13">TeraBox link resolver, folder browser, media</text>
-  <text x="16" y="113" fill="#3E4656" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="13">player,...</text>
+  <!-- Inner studio card plate -->
+  <rect x="12" y="50" width="338" height="120" rx="8" fill="#FFFDF5" stroke="#111114" stroke-width="1.8" />
 
-  <rect x="16" y="132" width="330" height="24" rx="5" fill="#F4F6FA" stroke="#D6DCE6" stroke-width="1.3" />
-  <text x="26" y="148" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="10.5">TypeScript  /  1 STAR  /  UPDATED 2026-12-21</text>
+  <text x="24" y="80" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="-0.4">TBDLER</text>
+  <text x="24" y="104" fill="#3F3D36" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13">TeraBox link resolver, folder browser,</text>
+  <text x="24" y="122" fill="#3F3D36" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="13">media...</text>
+
+  <rect x="24" y="136" width="314" height="24" rx="5" fill="#F4EFE2" stroke="#DCD4C0" stroke-width="1.4" />
+  <text x="34" y="152" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="10.5">TypeScript  /  1 STAR  /  UPDATED 2026-12-21</text>
 </svg>
