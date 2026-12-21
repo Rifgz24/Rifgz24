@@ -40,3 +40,6 @@
   <img src="https://github-readme-stats.vercel.app/api?username=Rifgz24&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="Rifgz24 GitHub Stats" height="170" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Rifgz24&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="Rifgz24 Top Languages" height="170" />
 </p>
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=Rifgz24&theme=tokyonight&hide_border=true&background=0d1117" alt="Rifgz24 Streak Stats" />
+</p>
