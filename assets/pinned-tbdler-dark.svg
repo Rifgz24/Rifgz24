@@ -1,24 +1,30 @@
-<svg width="370" height="192" viewBox="0 0 370 192" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TBDLER: TeraBox link resolver, folder browser, media player, and ZIP exporter built with Next.js and TypeScript.">
+<svg width="400" height="212" viewBox="0 0 400 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TBDLER: TeraBox link resolver, folder browser, media player, and ZIP exporter built with Next.js and TypeScript.">
   <title>TBDLER</title>
-  <!-- Unified outer backdrop frame -->
-  <rect x="7" y="7" width="358" height="180" rx="12" fill="#0B0A12" />
-  <rect x="2" y="2" width="358" height="180" rx="12" fill="#1F1D2B" stroke="#9A95B8" stroke-width="2.4" />
+  
+  <rect x="0" y="0" width="398" height="212" fill="#121722" />
+  <line x1="398" y1="0" x2="398" y2="212" stroke="#6B7E9E" stroke-width="2.5" />
+  <rect x="9" y="11" width="367" height="192" rx="11" fill="#070A10" />
+  <rect x="4" y="6" width="367" height="192" rx="11" fill="#1C2433" stroke="#6B7E9E" stroke-width="2.2" />
 
-  <!-- Vivid solid cartridge header -->
-  <path d="M2 14C2 7.373 7.373 2 14 2H348C354.627 2 360 7.373 360 14V40H2V14Z" fill="#2CE59B" stroke="#9A95B8" stroke-width="2.4" />
+  <path d="M4 17C4 10.925 8.925 6 15 6H360C366.075 6 371 10.925 371 17V46H4V17Z" fill="#253145" />
+  <line x1="4" y1="46" x2="371" y2="46" stroke="#6B7E9E" stroke-width="2" />
 
-  <rect x="14" y="10" width="76" height="20" rx="4" fill="#111114" />
-  <text x="52.0" y="23.5" text-anchor="middle" fill="#2CE59B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">LIVE APP</text>
+  <rect x="18" y="15" width="82" height="22" rx="5" fill="#2CE59B" stroke="#6B7E9E" stroke-width="1.5" />
+  <text x="59.0" y="30" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10.5">LIVE APP</text>
 
-  <text x="346" y="24" text-anchor="end" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">TBDLER.VERCEL.APP</text>
+  <text x="357" y="30.5" text-anchor="end" fill="#C8D3E3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="10.5">TBDLER.VERCEL.APP</text>
 
-  <!-- Inner studio card plate -->
-  <rect x="12" y="50" width="338" height="120" rx="8" fill="#282538" stroke="#9A95B8" stroke-width="1.8" />
+  <text x="22" y="82" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="-0.4">TBDLER</text>
+  <text x="22" y="109" fill="#C8D3E3" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="14">TeraBox link resolver, folder browser,</text>
+  <text x="22" y="129" fill="#C8D3E3" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="14">media player, and ZIP exporter built...</text>
 
-  <text x="24" y="80" fill="#FFFDF5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="-0.4">TBDLER</text>
-  <text x="24" y="104" fill="#DDD7C9" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13">TeraBox link resolver, folder browser,</text>
-  <text x="24" y="122" fill="#DDD7C9" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="13">media...</text>
+  <!-- Footer spec row -->
+  <rect x="22" y="152" width="98" height="26" rx="5" fill="#151C29" stroke="#34445E" stroke-width="1.6" />
+  <text x="71.0" y="169" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11">TYPESCRIPT</text>
 
-  <rect x="24" y="136" width="314" height="24" rx="5" fill="#181622" stroke="#3C3854" stroke-width="1.4" />
-  <text x="34" y="152" fill="#FFFDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="10.5">TypeScript  /  1 STAR  /  UPDATED 2026-12-21</text>
+  <rect x="128" y="152" width="102" height="26" rx="5" fill="#151C29" stroke="#34445E" stroke-width="1.6" />
+  <text x="179.0" y="169" text-anchor="middle" fill="#C8D3E3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="10.5">2 STARS</text>
+
+  <rect x="269" y="152" width="84" height="26" rx="5" fill="#75A8FF" stroke="#6B7E9E" stroke-width="1.5" />
+  <text x="311" y="169" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10.5">OPEN REPO</text>
 </svg>

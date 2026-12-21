@@ -1,38 +1,42 @@
-<svg width="752" height="192" viewBox="0 0 752 192" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Technical Stack: Web and Frontend, Mobile and Android, Infra and Tooling">
+<svg width="800" height="212" viewBox="0 0 800 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Technical Stack: Web and Frontend, Mobile and Android, Infra and Tooling">
   <title>Technical Stack</title>
-  <rect x="7" y="7" width="740" height="180" rx="14" fill="#111114" />
-  <rect x="2" y="2" width="740" height="180" rx="14" fill="#FFF7D6" stroke="#111114" stroke-width="2.5" />
+  
+  <rect x="2" y="0" width="796" height="212" fill="#EFE9DA" />
+  <line x1="2" y1="0" x2="2" y2="212" stroke="#12151C" stroke-width="2.5" />
+  <line x1="798" y1="0" x2="798" y2="212" stroke="#12151C" stroke-width="2.5" />
+  <rect x="29" y="11" width="747" height="192" rx="11" fill="#12151C" />
+  <rect x="24" y="6" width="747" height="192" rx="11" fill="#FFFDF7" stroke="#12151C" stroke-width="2.2" />
   <g>
-    <rect x="16" y="18" width="228" height="148" rx="10" fill="#FFFDF5" stroke="#111114" stroke-width="2" />
-    <path d="M16 28C16 22.477 20.477 18 26 18H234C239.523 18 244 22.477 244 28V52H16V28Z" fill="#FF5252" stroke="#111114" stroke-width="2" />
-    <text x="130" y="39.5" text-anchor="middle" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="900" font-size="11">WEB &amp; FRONTEND</text>
-    <rect x="30" y="76" width="6" height="6" rx="1.5" fill="#FF5252" stroke="#111114" stroke-width="1" />
-    <text x="44" y="82.5" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="12.5">TypeScript &amp; JavaScript</text>
-    <rect x="30" y="103" width="6" height="6" rx="1.5" fill="#FF5252" stroke="#111114" stroke-width="1" />
-    <text x="44" y="109.5" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="12.5">Next.js 15 &amp; React</text>
-    <rect x="30" y="130" width="6" height="6" rx="1.5" fill="#FF5252" stroke="#111114" stroke-width="1" />
-    <text x="44" y="136.5" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="12.5">Vite, Tailwind &amp; PWA</text>
+    <rect x="40" y="24" width="230" height="156" rx="9" fill="#F2F4F8" stroke="#12151C" stroke-width="1.8" />
+    <rect x="54" y="38" width="152" height="24" rx="5" fill="#1E5EFF" stroke="#12151C" stroke-width="1.4" />
+    <text x="130" y="54" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11">WEB &amp; FRONTEND</text>
+    <rect x="54" y="87" width="7" height="7" rx="1.5" fill="#1E5EFF" />
+    <text x="69" y="95" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5">TypeScript &amp; JavaScript</text>
+    <rect x="54" y="117" width="7" height="7" rx="1.5" fill="#1E5EFF" />
+    <text x="69" y="125" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5">Next.js 15 &amp; React</text>
+    <rect x="54" y="147" width="7" height="7" rx="1.5" fill="#1E5EFF" />
+    <text x="69" y="155" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5">Vite, Tailwind &amp; PWA</text>
   </g>
   <g>
-    <rect x="256" y="18" width="228" height="148" rx="10" fill="#FFFDF5" stroke="#111114" stroke-width="2" />
-    <path d="M256 28C256 22.477 260.477 18 266 18H474C479.523 18 484 22.477 484 28V52H256V28Z" fill="#5CE1E6" stroke="#111114" stroke-width="2" />
-    <text x="370" y="39.5" text-anchor="middle" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="900" font-size="11">MOBILE &amp; ANDROID</text>
-    <rect x="270" y="76" width="6" height="6" rx="1.5" fill="#5CE1E6" stroke="#111114" stroke-width="1" />
-    <text x="284" y="82.5" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="12.5">Capacitor (Web + Android)</text>
-    <rect x="270" y="103" width="6" height="6" rx="1.5" fill="#5CE1E6" stroke="#111114" stroke-width="1" />
-    <text x="284" y="109.5" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="12.5">Kotlin &amp; Gradle (KTS)</text>
-    <rect x="270" y="130" width="6" height="6" rx="1.5" fill="#5CE1E6" stroke="#111114" stroke-width="1" />
-    <text x="284" y="136.5" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="12.5">CameraSwitchPatch</text>
+    <rect x="282.5" y="24" width="230" height="156" rx="9" fill="#F2F4F8" stroke="#12151C" stroke-width="1.8" />
+    <rect x="296.5" y="38" width="152" height="24" rx="5" fill="#FFD43B" stroke="#12151C" stroke-width="1.4" />
+    <text x="372.5" y="54" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11">MOBILE &amp; ANDROID</text>
+    <rect x="296.5" y="87" width="7" height="7" rx="1.5" fill="#FFD43B" />
+    <text x="311.5" y="95" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5">Capacitor (Web + Android)</text>
+    <rect x="296.5" y="117" width="7" height="7" rx="1.5" fill="#FFD43B" />
+    <text x="311.5" y="125" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5">Kotlin &amp; Gradle (KTS)</text>
+    <rect x="296.5" y="147" width="7" height="7" rx="1.5" fill="#FFD43B" />
+    <text x="311.5" y="155" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5">CameraSwitchPatch</text>
   </g>
   <g>
-    <rect x="496" y="18" width="228" height="148" rx="10" fill="#FFFDF5" stroke="#111114" stroke-width="2" />
-    <path d="M496 28C496 22.477 500.477 18 506 18H714C719.523 18 724 22.477 724 28V52H496V28Z" fill="#2CE59B" stroke="#111114" stroke-width="2" />
-    <text x="610" y="39.5" text-anchor="middle" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="900" font-size="11">INFRA &amp; TOOLING</text>
-    <rect x="510" y="76" width="6" height="6" rx="1.5" fill="#2CE59B" stroke="#111114" stroke-width="1" />
-    <text x="524" y="82.5" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="12.5">Node.js, REST &amp; GraphQL</text>
-    <rect x="510" y="103" width="6" height="6" rx="1.5" fill="#2CE59B" stroke="#111114" stroke-width="1" />
-    <text x="524" y="109.5" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="12.5">Vercel Edge (sin1)</text>
-    <rect x="510" y="130" width="6" height="6" rx="1.5" fill="#2CE59B" stroke="#111114" stroke-width="1" />
-    <text x="524" y="136.5" fill="#111114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="12.5">Git &amp; GitHub Actions</text>
+    <rect x="525" y="24" width="230" height="156" rx="9" fill="#F2F4F8" stroke="#12151C" stroke-width="1.8" />
+    <rect x="539" y="38" width="152" height="24" rx="5" fill="#2CE59B" stroke="#12151C" stroke-width="1.4" />
+    <text x="615" y="54" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11">INFRA &amp; TOOLING</text>
+    <rect x="539" y="87" width="7" height="7" rx="1.5" fill="#2CE59B" />
+    <text x="554" y="95" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5">Node.js, REST &amp; GraphQL</text>
+    <rect x="539" y="117" width="7" height="7" rx="1.5" fill="#2CE59B" />
+    <text x="554" y="125" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5">Vercel Edge (sin1)</text>
+    <rect x="539" y="147" width="7" height="7" rx="1.5" fill="#2CE59B" />
+    <text x="554" y="155" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5">Git &amp; GitHub Actions</text>
   </g>
 </svg>
