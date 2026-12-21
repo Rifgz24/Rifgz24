@@ -212,7 +212,7 @@ function slugify(name) {
 
 function buildHero(mode) {
   const t = THEMES[mode];
-  const h = 240;
+  const h = 238;
   return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="h-t h-d">
   <title id="h-t">rifgzAe (@${esc(user.login)}) Full-Stack Web and Mobile Developer</title>
   <desc id="h-d">Portfolio header for ${esc(user.name || user.login)}, building web apps, media tools, and Android apps since ${sinceYear}.</desc>
@@ -295,7 +295,7 @@ function buildActionSlice(mode, filename, label, variant, iconSvg, title, idx) {
 
   const svg = `<svg width="200" height="${h}" viewBox="0 0 200 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${et}">
   <title>${et}</title>
-  <rect x="${bx + 4}" y="6" width="${bw}" height="44" rx="9" fill="${t.shadow}" />
+  <rect x="${bx + 5}" y="7" width="${bw}" height="44" rx="9" fill="${t.shadow}" />
   <rect x="${bx}" y="2" width="${bw}" height="44" rx="9" fill="${fill}" stroke="${t.border}" stroke-width="2.2" />
   <g transform="translate(${bx + 16}, 14)">
     ${iconSvg.replace(/CURRENT/g, fg)}
@@ -350,10 +350,11 @@ function renderRepoPanel(t, repo, idx, px, py, pw, ph, isFull) {
 // Unified Card 01: Header + 2 Pinned Repo panels inside ONE card (split horizontally 50%+50%, ZERO vertical seam!)
 function buildPinnedUnifiedSlice(mode, repo, idx, side, includeHeader, totalPinned) {
   const t = THEMES[mode];
-  const h = includeHeader ? 248 : 202;
+  const h = includeHeader ? 246 : 200;
   const w = side === "full" ? 800 : 400;
   const py = includeHeader ? 62 : 16;
   const ph = 166;
+  const cardH = h - 10; // exact 3px bottom air below 5px shadow (matching all 6 blocks)
   const countLabel = totalPinned === 1 ? "1 PINNED REPOSITORY" : `${totalPinned} PINNED REPOSITORIES`;
 
   if (side === "full") {
@@ -368,15 +369,14 @@ function buildPinnedUnifiedSlice(mode, repo, idx, side, includeHeader, totalPinn
 
     return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="01 Pinned Projects: ${esc(repo.name)}">
   <title>${esc(repo.name)}</title>
-  <rect x="7" y="7" width="792" height="${h - 12}" rx="12" fill="${t.shadow}" />
-  <rect x="2" y="2" width="792" height="${h - 12}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
+  <rect x="7" y="7" width="792" height="${cardH}" rx="12" fill="${t.shadow}" />
+  <rect x="2" y="2" width="792" height="${cardH}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
   ${headerSvg}
 ${renderRepoPanel(t, repo, idx, 20, py, 756, ph, true)}
 </svg>
 `;
   }
 
-  const cardH = h - 12; // 236 when includeHeader
   if (side === "left") {
     const headerSvg = includeHeader
       ? `<path d="M2 14C2 7.373 7.373 2 14 2H400V46H2V14Z" fill="${t.header}" />
@@ -420,7 +420,7 @@ ${renderRepoPanel(t, repo, idx, 8, py, 368, ph, false)}
 // Unified Card 02: Header + 3 Stack Columns in ONE SVG
 function buildStackUnified(mode) {
   const t = THEMES[mode];
-  const h = 236;
+  const h = 234;
   const cols = [
     ["WEB & FRONTEND", t.blue, t.blueFg, ["TypeScript & JavaScript", "Next.js 15 & React", "Vite, Tailwind & PWA"]],
     ["MOBILE & ANDROID", t.amber, t.amberFg, ["Capacitor (Web + Android)", "Kotlin & Gradle (KTS)", "CameraSwitchPatch"]],
@@ -465,7 +465,7 @@ ${blocks.join("\n")}
 // Unified Card 03: Header + 12-Month Contribution Graph in ONE SVG
 function buildContribUnified(mode) {
   const t = THEMES[mode];
-  const h = 236;
+  const h = 234;
   const tilesMap = {
     NONE: t.emptyTile,
     FIRST_QUARTILE: t.t1,
@@ -534,8 +534,8 @@ ${legendRects}
 // Unified Card 04: Header (with Discord badge) + 4 clickable Social tiles in ONE card (4 x 25% horizontal, ZERO vertical seam!)
 function buildConnectUnifiedSlice(mode, filename, platform, handle, variant, iconSvg, idx) {
   const t = THEMES[mode];
-  const h = 136;
-  const cardH = h - 12; // 124
+  const h = 134;
+  const cardH = h - 10; // 124, exact 3px bottom air below 5px shadow
   // Exact 0.0px-error inner tile positions strictly inside each 0..200 slice:
   // Global tiles (174px wide, 20px gaps, 18px outer inner pad): 20..194, 214..388, 408..582, 602..776
   const txList = [20, 14, 8, 2];
@@ -691,11 +691,12 @@ for (let i = 0; i < pinnedRepos.length; i += 2) {
   if (r2) {
     const d2 = r2.description || FALLBACK_DESCRIPTIONS[r2.name] || "Pinned repository";
     pinnedBlocks.push(
-      `<p align="center">\n${pic(`pinned-${slugify(r1.name)}`, `01 Pinned Projects: ${r1.name} (${d1})`, "50%", r1.url)}${pic(`pinned-${slugify(r2.name)}`, `${r2.name} (${d2})`, "50%", r2.url)}\n</p>`
+      pic(`pinned-${slugify(r1.name)}`, `01 Pinned Projects: ${r1.name} (${d1})`, "50%", r1.url) +
+      pic(`pinned-${slugify(r2.name)}`, `${r2.name} (${d2})`, "50%", r2.url)
     );
   } else {
     pinnedBlocks.push(
-      `<p align="center">\n${pic(`pinned-${slugify(r1.name)}`, `01 Pinned Projects: ${r1.name} (${d1})`, "100%", r1.url)}\n</p>`
+      pic(`pinned-${slugify(r1.name)}`, `01 Pinned Projects: ${r1.name} (${d1})`, "100%", r1.url)
     );
   }
 }
@@ -712,29 +713,16 @@ const connectRow =
   pic("soc-telegram", "Telegram @lumiii01", "25%", "https://t.me/lumiii01") +
   pic("soc-email", "Email zorifki24@gmail.com, Discord rifgggzzz_", "25%", "mailto:zorifki24@gmail.com");
 
-const readmeOut = `<p align="center">
-${pic("hero", `rifgzAe (@${user.login}) Full-Stack Web and Mobile Developer`, "100%")}
-</p>
-
-<p align="center">
-${actionRow}
-</p>
-
+const readmeOut = `<div align="center">
+${pic("hero", `rifgzAe (@${user.login}) Full-Stack Web and Mobile Developer`, "100%")}<br>
+${actionRow}<br>
 <!-- PINNED:START -->
-${pinnedBlocks.join("\n\n")}
-<!-- PINNED:END -->
-
-<p align="center">
-${pic("stack", "02 Technical Stack: Web and Frontend, Mobile and Android, Infra and Tooling", "100%", `https://github.com/${USERNAME}/CameraSwitchPatch`)}
-</p>
-
-<p align="center">
-${pic("contrib", `03 Contributions: ${totalContrib} verified GitHub contributions in 12 months`, "100%")}
-</p>
-
-<p align="center">
+${pinnedBlocks.join("<br>\n")}
+<!-- PINNED:END --><br>
+${pic("stack", "02 Technical Stack: Web and Frontend, Mobile and Android, Infra and Tooling", "100%")}<br>
+${pic("contrib", `03 Contributions: ${totalContrib} verified GitHub contributions in 12 months`, "100%")}<br>
 ${connectRow}
-</p>
+</div>
 `;
 
 fs.writeFileSync(README_PATH, readmeOut, "utf8");
