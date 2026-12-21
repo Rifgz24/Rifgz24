@@ -132,12 +132,12 @@ const THEMES = {
     cyanFg: "#FFFFFF",
     butter: "#FFF2BF",
     butterFg: "#12151C",
-    logoCoral: "#C62828",
-    logoAmber: "#B45309",
-    logoMint: "#047857",
-    logoBlue: "#1E5EFF",
-    logoCyan: "#0E7490",
-    logoEmail: "#12151C",
+    logoInstagram: "#E1306C",
+    logoThreads: "#12151C",
+    logoTiktokMain: "#12151C",
+    logoDiscord: "#5865F2",
+    logoTelegram: "#1D8EC4",
+    logoGmail: "#D93025",
     emptyTile: "#E8ECF2",
     emptyStroke: "#CBD3DF",
     t1: "#93C5FD",
@@ -167,12 +167,12 @@ const THEMES = {
     cyanFg: "#12151C",
     butter: "#FFF2BF",
     butterFg: "#12151C",
-    logoCoral: "#FF6B6B",
-    logoAmber: "#FFD43B",
-    logoMint: "#2CE59B",
-    logoBlue: "#75A8FF",
-    logoCyan: "#5CE1E6",
-    logoEmail: "#FFF2BF",
+    logoInstagram: "#F45B8B",
+    logoThreads: "#F8FAFC",
+    logoTiktokMain: "#F8FAFC",
+    logoDiscord: "#7984F5",
+    logoTelegram: "#29B6F6",
+    logoGmail: "#F26357",
     emptyTile: "#242F42",
     emptyStroke: "#3B4B66",
     t1: "#2A4D8A",
@@ -585,12 +585,12 @@ function buildSocialCard(mode, base, platform, handle, variant, iconSvg, colIdx)
   const sEdge = w - 1; // 143 in col 5 -> global 656 + 143 = 799!
 
   const logoColors = {
-    coral: t.logoCoral,
-    amber: t.logoAmber,
-    mint: t.logoMint,
-    blue: t.logoBlue,
-    cyan: t.logoCyan,
-    butter: t.logoEmail,
+    instagram: t.logoInstagram,
+    threads: t.logoThreads,
+    tiktok: t.logoTiktokMain,
+    discord: t.logoDiscord,
+    telegram: t.logoTelegram,
+    gmail: t.logoGmail,
   };
   const logoColor = logoColors[variant];
   const ep = esc(platform);
@@ -697,35 +697,35 @@ for (const m of ["light", "dark"]) {
     }
   }
 
-  // All 6 colorful social channels in ONE unbroken horizontal row inside Card 04 CONNECT!
+  // All 6 social channels in official brand colors directly on Card 04 CONNECT!
   buildSocialCard(
-    m, "soc-instagram", "INSTAGRAM", "@rifgz.ae", "coral",
-    '<rect x="1" y="1" width="18" height="18" rx="5" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="10" cy="10" r="4" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="15" cy="5" r="1.3" fill="CURRENT" />',
+    m, "soc-instagram", "INSTAGRAM", "@rifgz.ae", "instagram",
+    '<rect x="1.5" y="1.5" width="17" height="17" rx="5" stroke="CURRENT" stroke-width="2.1" fill="none" /><circle cx="10" cy="10" r="4" stroke="CURRENT" stroke-width="2.1" fill="none" /><circle cx="15" cy="5.2" r="1.35" fill="CURRENT" />',
     0
   );
   buildSocialCard(
-    m, "soc-threads", "THREADS", "@rifgz.ae", "amber",
-    '<circle cx="10" cy="10" r="8.2" stroke="CURRENT" stroke-width="1.9" fill="none" /><path d="M13.2 9.5C13.2 7.6 11.9 6.5 10 6.5C8 6.5 6.8 7.8 6.8 9.8C6.8 11.7 8 13 9.9 13C11.4 13 12.6 12.2 13 10.9M13.2 9.5V11.2C13.2 12.3 13.8 13 14.8 13" stroke="CURRENT" stroke-width="1.8" stroke-linecap="round" fill="none" />',
+    m, "soc-threads", "THREADS", "@rifgz.ae", "threads",
+    '<circle cx="10" cy="10" r="8.2" stroke="CURRENT" stroke-width="2" fill="none" /><path d="M13.2 9.5C13.2 7.6 11.9 6.5 10 6.5C8 6.5 6.8 7.8 6.8 9.8C6.8 11.7 8 13 9.9 13C11.4 13 12.6 12.2 13 10.9M13.2 9.5V11.2C13.2 12.3 13.8 13 14.8 13" stroke="CURRENT" stroke-width="1.9" stroke-linecap="round" fill="none" />',
     1
   );
   buildSocialCard(
-    m, "soc-tiktok", "TIKTOK", "@rifgz_", "mint",
-    '<path d="M12.5 2V13.8C12.5 16 10.8 17.6 8.6 17.6C6.4 17.6 4.8 16 4.8 13.8C4.8 11.6 6.4 10 8.6 10H9.4V12.4H8.6C7.8 12.4 7.2 13 7.2 13.8C7.2 14.6 7.8 15.2 8.6 15.2C9.4 15.2 10.1 14.6 10.1 13.8V2H12.5ZM12.5 4.2C13.6 5.8 15.2 6.8 17.2 6.9V9.3C15.3 9.2 13.7 8.4 12.5 7.2V4.2Z" fill="CURRENT" />',
+    m, "soc-tiktok", "TIKTOK", "@rifgz_", "tiktok",
+    '<g transform="translate(-0.8,-0.8)"><path d="M12.5 2V13.8C12.5 16 10.8 17.6 8.6 17.6C6.4 17.6 4.8 16 4.8 13.8C4.8 11.6 6.4 10 8.6 10H9.4V12.4H8.6C7.8 12.4 7.2 13 7.2 13.8C7.2 14.6 7.8 15.2 8.6 15.2C9.4 15.2 10.1 14.6 10.1 13.8V2H12.5ZM12.5 4.2C13.6 5.8 15.2 6.8 17.2 6.9V9.3C15.3 9.2 13.7 8.4 12.5 7.2V4.2Z" fill="#25F4EE" /></g><g transform="translate(0.8,0.8)"><path d="M12.5 2V13.8C12.5 16 10.8 17.6 8.6 17.6C6.4 17.6 4.8 16 4.8 13.8C4.8 11.6 6.4 10 8.6 10H9.4V12.4H8.6C7.8 12.4 7.2 13 7.2 13.8C7.2 14.6 7.8 15.2 8.6 15.2C9.4 15.2 10.1 14.6 10.1 13.8V2H12.5ZM12.5 4.2C13.6 5.8 15.2 6.8 17.2 6.9V9.3C15.3 9.2 13.7 8.4 12.5 7.2V4.2Z" fill="#FE2C55" /></g><path d="M12.5 2V13.8C12.5 16 10.8 17.6 8.6 17.6C6.4 17.6 4.8 16 4.8 13.8C4.8 11.6 6.4 10 8.6 10H9.4V12.4H8.6C7.8 12.4 7.2 13 7.2 13.8C7.2 14.6 7.8 15.2 8.6 15.2C9.4 15.2 10.1 14.6 10.1 13.8V2H12.5ZM12.5 4.2C13.6 5.8 15.2 6.8 17.2 6.9V9.3C15.3 9.2 13.7 8.4 12.5 7.2V4.2Z" fill="CURRENT" />',
     2
   );
   buildSocialCard(
-    m, "soc-discord", "DISCORD", "rifgggzzz_", "blue",
+    m, "soc-discord", "DISCORD", "rifgggzzz_", "discord",
     '<path d="M16.9 4.2A14.5 14.5 0 0 0 13.3 3.1L12.9 3.9A13.4 13.4 0 0 0 7.1 3.9L6.7 3.1A14.5 14.5 0 0 0 3.1 4.2C0.9 7.6 0.3 10.9 0.6 14.1A14.8 14.8 0 0 0 5 16.4L5.9 14.9A9.6 9.6 0 0 1 4.5 14.2L4.8 13.9A10.4 10.4 0 0 0 15.2 13.9L15.5 14.2A9.6 9.6 0 0 1 14.1 14.9L15 16.4A14.8 14.8 0 0 0 19.4 14.1C19.8 10.4 18.7 7.1 16.9 4.2ZM6.8 12.1C5.9 12.1 5.2 11.3 5.2 10.3C5.2 9.3 5.9 8.5 6.8 8.5C7.7 8.5 8.4 9.3 8.4 10.3C8.4 11.3 7.7 12.1 6.8 12.1ZM13.2 12.1C12.3 12.1 11.6 11.3 11.6 10.3C11.6 9.3 12.3 8.5 13.2 8.5C14.1 8.5 14.8 9.3 14.8 10.3C14.8 11.3 14.1 12.1 13.2 12.1Z" fill="CURRENT" />',
     3
   );
   buildSocialCard(
-    m, "soc-telegram", "TELEGRAM", "@lumiii01", "cyan",
-    '<polygon points="18,2 1.5,9 7.8,11.6 15.6,5 9.8,12.8 9.8,17.5 12.8,14.2 16,16.8" fill="CURRENT" />',
+    m, "soc-telegram", "TELEGRAM", "@lumiii01", "telegram",
+    '<polygon points="18.5,2.2 1.2,9.1 7.6,11.7 15.6,5.1 9.8,12.9 9.8,17.8 12.9,14.4 16.3,17.1" fill="CURRENT" />',
     4
   );
   buildSocialCard(
-    m, "soc-email", "EMAIL", "zorifki24", "butter",
-    '<rect x="1" y="3.5" width="18" height="13" rx="2.5" stroke="CURRENT" stroke-width="2" fill="none" /><path d="M2 5L10 11L18 5" stroke="CURRENT" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />',
+    m, "soc-email", "EMAIL", "zorifki24", "gmail",
+    '<rect x="1.2" y="3.5" width="17.6" height="13" rx="2.5" stroke="CURRENT" stroke-width="2.1" fill="none" /><path d="M2.2 5.2L10 11.2L17.8 5.2" stroke="CURRENT" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round" />',
     5
   );
 }
