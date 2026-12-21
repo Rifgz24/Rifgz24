@@ -533,22 +533,24 @@ ${legendRects}
 `;
 }
 
-// Unified Card 04: Header (with Discord badge) + 4 clickable Social tiles in ONE card (4 x 25% horizontal, ZERO vertical seam!)
+// Unified Card 04: Header + ALL 5 Social tiles (Instagram, TikTok, Discord, Telegram, Email) in ONE card (5 x 20% horizontal, ZERO vertical seam!)
 function buildConnectUnifiedSlice(mode, filename, platform, handle, variant, iconSvg, idx) {
   const t = THEMES[mode];
+  const w = 160;
   const h = 134;
   const cardH = h - 10; // 124, exact 3px bottom air below 5px shadow
-  // Exact 0.0px-error inner tile positions strictly inside each 0..200 slice:
-  // Global tiles (174px wide, 20px gaps, 18px outer inner pad): 20..194, 214..388, 408..582, 602..776
-  const txList = [20, 14, 8, 2];
+  // Exact 0.0px-error symmetric math on 800px canvas (outer x=2..794, inner pad 18px -> x=20..776):
+  // 5 tiles x 134px + 4 gaps x 21.5px = 756px; every tile strictly inside its 0..160 slice!
+  const txList = [20, 15.5, 11, 6.5, 2];
   const tx = txList[idx];
-  const tw = 174;
+  const tw = 134;
 
   const badgeColors = {
     coral: [t.coral, t.coralFg],
     amber: [t.amber, t.amberFg],
     blue: [t.blue, t.blueFg],
     mint: [t.mint, t.mintFg],
+    header: [t.header, t.ink],
   };
   const [ib, ifg] = badgeColors[variant];
   const ep = esc(platform);
@@ -558,46 +560,45 @@ function buildConnectUnifiedSlice(mode, filename, platform, handle, variant, ico
   let headerContent = "";
   if (idx === 0) {
     shell = `
-  <path d="M7 19C7 12.373 12.373 7 19 7H200V${cardH + 7}H19C12.373 ${cardH + 7} 7 ${cardH + 1.627} 7 ${cardH - 5}V19Z" fill="${t.shadow}" />
-  <path d="M2 14C2 7.373 7.373 2 14 2H200V${cardH + 2}H14C7.373 ${cardH + 2} 2 ${cardH - 3.373} 2 ${cardH - 10}V14Z" fill="${t.card}" />
-  <path d="M2 14C2 7.373 7.373 2 14 2H200V46H2V14Z" fill="${t.header}" />
-  <line x1="2" y1="46" x2="200" y2="46" stroke="${t.border}" stroke-width="2" />
-  <path d="M200 2H14C7.373 2 2 7.373 2 14V${cardH - 10}C2 ${cardH - 3.373} 7.373 ${cardH + 2} 14 ${cardH + 2}H200" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
+  <path d="M7 19C7 12.373 12.373 7 19 7H${w}V${cardH + 7}H19C12.373 ${cardH + 7} 7 ${cardH + 1.627} 7 ${cardH - 5}V19Z" fill="${t.shadow}" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H${w}V${cardH + 2}H14C7.373 ${cardH + 2} 2 ${cardH - 3.373} 2 ${cardH - 10}V14Z" fill="${t.card}" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H${w}V46H2V14Z" fill="${t.header}" />
+  <line x1="2" y1="46" x2="${w}" y2="46" stroke="${t.border}" stroke-width="2" />
+  <path d="M${w} 2H14C7.373 2 2 7.373 2 14V${cardH - 10}C2 ${cardH - 3.373} 7.373 ${cardH + 2} 14 ${cardH + 2}H${w}" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
     headerContent = `
   <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
   <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">04</text>
-  <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">CONNECT</text>`;
-  } else if (idx === 3) {
+  <text x="64" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="15.5" letter-spacing="0.2">CONNECT</text>`;
+  } else if (idx === 4) {
     shell = `
-  <path d="M0 7H187C193.627 7 199 12.373 199 19V${cardH - 5}C199 ${cardH + 1.627} 193.627 ${cardH + 7} 187 ${cardH + 7}H0V7Z" fill="${t.shadow}" />
-  <path d="M0 2H182C188.627 2 194 7.373 194 14V${cardH - 10}C194 ${cardH - 3.373} 188.627 ${cardH + 2} 182 ${cardH + 2}H0V2Z" fill="${t.card}" />
-  <path d="M0 2H182C188.627 2 194 7.373 194 14V46H0V2Z" fill="${t.header}" />
-  <line x1="0" y1="46" x2="194" y2="46" stroke="${t.border}" stroke-width="2" />
-  <path d="M0 2H182C188.627 2 194 7.373 194 14V${cardH - 10}C194 ${cardH - 3.373} 188.627 ${cardH + 2} 182 ${cardH + 2}H0" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
+  <path d="M0 7H147C153.627 7 159 12.373 159 19V${cardH - 5}C159 ${cardH + 1.627} 153.627 ${cardH + 7} 147 ${cardH + 7}H0V7Z" fill="${t.shadow}" />
+  <path d="M0 2H142C148.627 2 154 7.373 154 14V${cardH - 10}C154 ${cardH - 3.373} 148.627 ${cardH + 2} 142 ${cardH + 2}H0V2Z" fill="${t.card}" />
+  <path d="M0 2H142C148.627 2 154 7.373 154 14V46H0V2Z" fill="${t.header}" />
+  <line x1="0" y1="46" x2="154" y2="46" stroke="${t.border}" stroke-width="2" />
+  <path d="M0 2H142C148.627 2 154 7.373 154 14V${cardH - 10}C154 ${cardH - 3.373} 148.627 ${cardH + 2} 142 ${cardH + 2}H0" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
     headerContent = `
-  <rect x="8" y="12" width="168" height="24" rx="5" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="92" y="28" text-anchor="middle" fill="${t.blueFg}" font-family="${FONT_MONO}" font-weight="800" font-size="10.5">DISCORD: rifgggzzz_</text>`;
+  <text x="136" y="28.5" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="11">DIRECT CHANNELS</text>`;
   } else {
     shell = `
-  <rect x="0" y="7" width="200" height="${cardH}" fill="${t.shadow}" />
-  <rect x="0" y="2" width="200" height="${cardH}" fill="${t.card}" />
-  <rect x="0" y="2" width="200" height="44" fill="${t.header}" />
-  <line x1="0" y1="2" x2="200" y2="2" stroke="${t.border}" stroke-width="2.2" />
-  <line x1="0" y1="46" x2="200" y2="46" stroke="${t.border}" stroke-width="2" />
-  <line x1="0" y1="${cardH + 2}" x2="200" y2="${cardH + 2}" stroke="${t.border}" stroke-width="2.2" />`;
+  <rect x="0" y="7" width="${w}" height="${cardH}" fill="${t.shadow}" />
+  <rect x="0" y="2" width="${w}" height="${cardH}" fill="${t.card}" />
+  <rect x="0" y="2" width="${w}" height="44" fill="${t.header}" />
+  <line x1="0" y1="2" x2="${w}" y2="2" stroke="${t.border}" stroke-width="2.2" />
+  <line x1="0" y1="46" x2="${w}" y2="46" stroke="${t.border}" stroke-width="2" />
+  <line x1="0" y1="${cardH + 2}" x2="${w}" y2="${cardH + 2}" stroke="${t.border}" stroke-width="2.2" />`;
   }
 
-  const svg = `<svg width="200" height="${h}" viewBox="0 0 200 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ep}: ${eh}">
+  const svg = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ep}: ${eh}">
   <title>${ep} ${eh}</title>
   ${shell}
   ${headerContent}
   <rect x="${tx}" y="60" width="${tw}" height="50" rx="8" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
-  <rect x="${tx + 10}" y="69" width="32" height="32" rx="6" fill="${ib}" stroke="${t.border}" stroke-width="1.5" />
-  <g transform="translate(${tx + 16}, 75)">
+  <rect x="${tx + 8}" y="71" width="28" height="28" rx="6" fill="${ib}" stroke="${t.border}" stroke-width="1.4" />
+  <g transform="translate(${tx + 13}, 76) scale(0.9)">
     ${iconSvg.replace(/CURRENT/g, ifg)}
   </g>
-  <text x="${tx + 50}" y="82" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="800" font-size="10">${ep}</text>
-  <text x="${tx + 50}" y="99" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="700" font-size="12.5">${eh}</text>
+  <text x="${tx + 43}" y="82" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="800" font-size="9.5">${ep}</text>
+  <text x="${tx + 43}" y="98" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="700" font-size="11.5">${eh}</text>
 </svg>
 `;
   fs.writeFileSync(path.join(ASSETS_DIR, filename), svg, "utf8");
@@ -669,14 +670,19 @@ for (const m of ["light", "dark"]) {
     1
   );
   buildConnectUnifiedSlice(
+    m, `soc-discord-${m}.svg`, "DISCORD", "rifgggzzz_", "header",
+    '<rect x="1.5" y="4" width="17" height="12" rx="4" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="7.5" cy="10" r="1.6" fill="CURRENT" /><circle cx="12.5" cy="10" r="1.6" fill="CURRENT" />',
+    2
+  );
+  buildConnectUnifiedSlice(
     m, `soc-telegram-${m}.svg`, "TELEGRAM", "@lumiii01", "blue",
     '<polygon points="18,2 1.5,9 7.8,11.6 15.6,5 9.8,12.8 9.8,17.5 12.8,14.2 16,16.8" fill="CURRENT" />',
-    2
+    3
   );
   buildConnectUnifiedSlice(
     m, `soc-email-${m}.svg`, "EMAIL", "zorifki24", "mint",
     '<rect x="1" y="3.5" width="18" height="13" rx="2.5" stroke="CURRENT" stroke-width="2" fill="none" /><path d="M2 5L10 11L18 5" stroke="CURRENT" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />',
-    3
+    4
   );
 }
 
@@ -717,10 +723,11 @@ const actionRow =
   pic("btn-discuss", "Open GitHub Discussions", "25%", `https://github.com/${USERNAME}/${USERNAME}/discussions`);
 
 const connectRow =
-  pic("soc-instagram", "04 Connect: Instagram @rifgz.ae", "25%", "https://instagram.com/rifgz.ae") +
-  pic("soc-tiktok", "TikTok @rifgz_", "25%", "https://tiktok.com/@rifgz_") +
-  pic("soc-telegram", "Telegram @lumiii01", "25%", "https://t.me/lumiii01") +
-  pic("soc-email", "Email zorifki24@gmail.com, Discord rifgggzzz_", "25%", "mailto:zorifki24@gmail.com");
+  pic("soc-instagram", "04 Connect: Instagram @rifgz.ae", "20%", "https://instagram.com/rifgz.ae") +
+  pic("soc-tiktok", "TikTok @rifgz_", "20%", "https://tiktok.com/@rifgz_") +
+  pic("soc-discord", "Discord rifgggzzz_", "20%") +
+  pic("soc-telegram", "Telegram @lumiii01", "20%", "https://t.me/lumiii01") +
+  pic("soc-email", "Email zorifki24@gmail.com", "20%", "mailto:zorifki24@gmail.com");
 
 const readmeOut = `<div align="center">
 ${pic("hero", `rifgzAe (@${user.login}) Full-Stack Web and Mobile Developer`, "100%")}<br>
