@@ -88,7 +88,6 @@ const weeks = cal.weeks;
 const lastDate = weeks[weeks.length - 1].contributionDays.at(-1).date;
 const sinceYear = (user.createdAt || "2019").slice(0, 4);
 
-// Fetch real GitHub avatar and embed as base64 data URI (avoids GitHub Camo CSP blocking external SVG images)
 const avRes = await fetch(user.avatarUrl);
 if (!avRes.ok) {
   console.error(`Failed to fetch avatar: ${avRes.status}`);
@@ -111,8 +110,6 @@ const FALLBACK_DESCRIPTIONS = {
 
 const THEMES = {
   light: {
-    backdrop: "#EFE9DA",
-    backdropBorder: "#12151C",
     card: "#FFFDF7",
     header: "#FFF2BF",
     tray: "#F2F4F8",
@@ -138,8 +135,6 @@ const THEMES = {
     t4: "#C62828",
   },
   dark: {
-    backdrop: "#121722",
-    backdropBorder: "#6B7E9E",
     card: "#1C2433",
     header: "#253145",
     tray: "#151C29",
@@ -208,47 +203,21 @@ function slugify(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-// Backdrop shell helpers for 800px master board
-function backdropFullBand(t, h, cap = "mid") {
-  if (cap === "top") {
-    return `
-  <path d="M2 18C2 9.163 9.163 2 18 2H782C790.837 2 798 9.163 798 18V${h}H2V18Z" fill="${t.backdrop}" />
-  <path d="M2 ${h}V18C2 9.163 9.163 2 18 2H782C790.837 2 798 9.163 798 18V${h}" stroke="${t.backdropBorder}" stroke-width="2.5" fill="none" />`;
-  }
-  if (cap === "bottom") {
-    return `
-  <path d="M2 0H798V${h - 18}C798 ${h - 9.163} 790.837 ${h - 2} 782 ${h - 2}H18C9.163 ${h - 2} 2 ${h - 9.163} 2 ${h - 18}V0Z" fill="${t.backdrop}" />
-  <path d="M2 0V${h - 18}C2 ${h - 9.163} 9.163 ${h - 2} 18 ${h - 2}H782C790.837 ${h - 2} 798 ${h - 9.163} 798 ${h - 18}V0" stroke="${t.backdropBorder}" stroke-width="2.5" fill="none" />`;
-  }
-  return `
-  <rect x="2" y="0" width="796" height="${h}" fill="${t.backdrop}" />
-  <line x1="2" y1="0" x2="2" y2="${h}" stroke="${t.backdropBorder}" stroke-width="2.5" />
-  <line x1="798" y1="0" x2="798" y2="${h}" stroke="${t.backdropBorder}" stroke-width="2.5" />`;
-}
-
-function backdropSlice(t, w, h, side) {
-  if (side === "left") {
-    return `
-  <rect x="2" y="0" width="${w - 2}" height="${h}" fill="${t.backdrop}" />
-  <line x1="2" y1="0" x2="2" y2="${h}" stroke="${t.backdropBorder}" stroke-width="2.5" />`;
-  }
-  if (side === "right") {
-    return `
-  <rect x="0" y="0" width="${w - 2}" height="${h}" fill="${t.backdrop}" />
-  <line x1="${w - 2}" y1="0" x2="${w - 2}" y2="${h}" stroke="${t.backdropBorder}" stroke-width="2.5" />`;
-  }
-  return `
-  <rect x="0" y="0" width="${w}" height="${h}" fill="${t.backdrop}" />`;
-}
+// =========================================================================
+// UNIFIED CARD COORDINATE SYSTEM (800px canvas)
+// Every single card has EXACT outer edge x=2..794 (width 792px),
+// hard shadow x=7..799 (+5px), header height 44px (y=2..46),
+// and symmetric inner padding 18px (inner content x=20..776, width 756px).
+// =========================================================================
 
 function buildHero(mode) {
   const t = THEMES[mode];
-  const h = 266;
+  const h = 240;
   return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="h-t h-d">
   <title id="h-t">rifgzAe (@${esc(user.login)}) Full-Stack Web and Mobile Developer</title>
   <desc id="h-d">Portfolio header for ${esc(user.name || user.login)}, building web apps, media tools, and Android apps since ${sinceYear}.</desc>
   <defs>
-    <clipPath id="av"><rect x="46" y="82" width="128" height="128" rx="10" /></clipPath>
+    <clipPath id="av"><rect x="26" y="68" width="132" height="132" rx="10" /></clipPath>
     <style>
       .f-disp { font-family: ${FONT_SANS}; font-weight: 800; }
       .f-body { font-family: ${FONT_SANS}; font-weight: 500; }
@@ -259,68 +228,61 @@ function buildHero(mode) {
       @media (prefers-reduced-motion: reduce) { .e1, .e2 { animation: none; opacity: 1; transform: none; } }
     </style>
   </defs>
-  ${backdropFullBand(t, h, "top")}
 
-  <!-- Inner card flush x=24..776 (width 752) -->
-  <rect x="29" y="25" width="747" height="226" rx="12" fill="${t.shadow}" />
-  <rect x="24" y="20" width="747" height="226" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
+  <rect x="7" y="7" width="792" height="228" rx="12" fill="${t.shadow}" />
+  <rect x="2" y="2" width="792" height="228" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
 
-  <path d="M24 32C24 25.373 29.373 20 36 20H759C765.627 20 771 25.373 771 32V62H24V32Z" fill="${t.header}" />
-  <line x1="24" y1="62" x2="771" y2="62" stroke="${t.border}" stroke-width="2" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H782C788.627 2 794 7.373 794 14V46H2V14Z" fill="${t.header}" />
+  <line x1="2" y1="46" x2="794" y2="46" stroke="${t.border}" stroke-width="2" />
 
-  <rect x="42" y="34" width="12" height="12" rx="3" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
-  <rect x="60" y="34" width="12" height="12" rx="3" fill="${t.amber}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="84" y="44.5" fill="${t.ink}" class="f-mono" font-size="12" letter-spacing="0.5">DEVELOPER PROFILE / GITHUB.COM/RIFGZ24</text>
+  <rect x="20" y="18" width="12" height="12" rx="3" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
+  <rect x="38" y="18" width="12" height="12" rx="3" fill="${t.amber}" stroke="${t.border}" stroke-width="1.5" />
+  <text x="62" y="28.5" fill="${t.ink}" class="f-mono" font-size="12" letter-spacing="0.5">DEVELOPER PROFILE / GITHUB.COM/RIFGZ24</text>
 
-  <rect x="618" y="30" width="136" height="22" rx="5" fill="${t.mint}" stroke="${t.border}" stroke-width="1.6" />
-  <text x="686" y="45" text-anchor="middle" fill="${t.mintFg}" class="f-mono" font-size="11">ACTIVE SINCE ${sinceYear}</text>
+  <rect x="636" y="12" width="140" height="24" rx="5" fill="${t.mint}" stroke="${t.border}" stroke-width="1.6" />
+  <text x="706" y="28" text-anchor="middle" fill="${t.mintFg}" class="f-mono" font-size="11">ACTIVE SINCE ${sinceYear}</text>
 
   <g class="e1">
-    <rect x="52" y="88" width="128" height="128" rx="10" fill="${t.amber}" stroke="${t.border}" stroke-width="2" />
-    <rect x="46" y="82" width="128" height="128" rx="10" fill="${t.tray}" />
-    <image href="${avatarUri}" x="46" y="82" width="128" height="128" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice" />
-    <rect x="46" y="82" width="128" height="128" rx="10" stroke="${t.border}" stroke-width="2.2" fill="none" />
+    <rect x="32" y="74" width="132" height="132" rx="10" fill="${t.amber}" stroke="${t.border}" stroke-width="2" />
+    <rect x="26" y="68" width="132" height="132" rx="10" fill="${t.tray}" />
+    <image href="${avatarUri}" x="26" y="68" width="132" height="132" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice" />
+    <rect x="26" y="68" width="132" height="132" rx="10" stroke="${t.border}" stroke-width="2.2" fill="none" />
   </g>
 
   <g class="e2">
-    <text x="204" y="118" fill="${t.ink}" class="f-disp" font-size="40" letter-spacing="-0.8">${esc(user.name || user.login)}</text>
-    <rect x="360" y="89" width="96" height="26" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.8" />
-    <text x="408" y="106.5" text-anchor="middle" fill="${t.amberFg}" class="f-mono" font-size="12.5">@${esc(user.login)}</text>
+    <text x="190" y="106" fill="${t.ink}" class="f-disp" font-size="42" letter-spacing="-0.8">${esc(user.name || user.login)}</text>
+    <rect x="352" y="77" width="98" height="26" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.8" />
+    <text x="401" y="94.5" text-anchor="middle" fill="${t.amberFg}" class="f-mono" font-size="12.5">@${esc(user.login)}</text>
 
-    <text x="204" y="148" fill="${t.blueTxt}" class="f-disp" font-size="16.5">Full-Stack Web &amp; Mobile Developer</text>
-    <text x="204" y="172" fill="${t.muted}" class="f-body" font-size="14.5">Building web apps, media tools, and Android utilities to ship.</text>
+    <text x="190" y="137" fill="${t.blueTxt}" class="f-disp" font-size="17">Full-Stack Web &amp; Mobile Developer</text>
+    <text x="190" y="161" fill="${t.muted}" class="f-body" font-size="14.5">Building production web apps, media tools, and Android utilities.</text>
 
-    <rect x="207" y="195" width="118" height="30" rx="6" fill="${t.shadow}" />
-    <rect x="204" y="192" width="118" height="30" rx="6" fill="${t.blue}" stroke="${t.border}" stroke-width="1.8" />
-    <text x="263" y="211.5" text-anchor="middle" fill="${t.blueFg}" class="f-mono" font-size="12">NEXT.JS 15</text>
+    <rect x="193" y="182" width="122" height="30" rx="6" fill="${t.shadow}" />
+    <rect x="190" y="179" width="122" height="30" rx="6" fill="${t.blue}" stroke="${t.border}" stroke-width="1.8" />
+    <text x="251" y="198.5" text-anchor="middle" fill="${t.blueFg}" class="f-mono" font-size="12">NEXT.JS 15</text>
 
-    <rect x="335" y="195" width="120" height="30" rx="6" fill="${t.shadow}" />
-    <rect x="332" y="192" width="120" height="30" rx="6" fill="${t.amber}" stroke="${t.border}" stroke-width="1.8" />
-    <text x="392" y="211.5" text-anchor="middle" fill="${t.amberFg}" class="f-mono" font-size="12">TYPESCRIPT</text>
+    <rect x="327" y="182" width="122" height="30" rx="6" fill="${t.shadow}" />
+    <rect x="324" y="179" width="122" height="30" rx="6" fill="${t.amber}" stroke="${t.border}" stroke-width="1.8" />
+    <text x="385" y="198.5" text-anchor="middle" fill="${t.amberFg}" class="f-mono" font-size="12">TYPESCRIPT</text>
 
-    <rect x="465" y="195" width="154" height="30" rx="6" fill="${t.shadow}" />
-    <rect x="462" y="192" width="154" height="30" rx="6" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
-    <text x="539" y="211.5" text-anchor="middle" fill="${t.ink}" class="f-mono" font-size="11.5">CAPACITOR / KOTLIN</text>
+    <rect x="461" y="182" width="160" height="30" rx="6" fill="${t.shadow}" />
+    <rect x="458" y="179" width="160" height="30" rx="6" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
+    <text x="538" y="198.5" text-anchor="middle" fill="${t.ink}" class="f-mono" font-size="11.5">CAPACITOR / KOTLIN</text>
 
-    <rect x="628" y="192" width="126" height="30" rx="6" fill="${t.tray}" stroke="${t.border}" stroke-width="1.6" />
-    <text x="691" y="211.5" text-anchor="middle" fill="${t.muted}" class="f-mono" font-size="11">${totalContrib} / 12M</text>
+    <rect x="632" y="179" width="144" height="30" rx="6" fill="${t.tray}" stroke="${t.border}" stroke-width="1.6" />
+    <text x="704" y="198.5" text-anchor="middle" fill="${t.muted}" class="f-mono" font-size="11.5">${totalContrib} / 12M</text>
   </g>
 </svg>
 `;
 }
 
-function buildActionSlice(mode, filename, label, variant, iconSvg, title, pos) {
+function buildActionSlice(mode, filename, label, variant, iconSvg, title, idx) {
+  // 4 x 25% (200px each = 800px), flush outer x=2..794 (792px = 4*189 + 3*12 gaps)
   const t = THEMES[mode];
-  const h = 64;
-  // Exact 0.0px-error justified math on 800px master canvas (track x=24..771, width 747):
-  // 4 buttons x 177px + 3 gaps x 13px = 747px -> global x: 24, 214, 404, 594
-  const cfg = {
-    s1: { w: 208, bx: 24, bw: 177, side: "left" },
-    s2: { w: 192, bx: 6, bw: 177, side: "mid" },
-    s3: { w: 192, bx: 4, bw: 177, side: "mid" },
-    s4: { w: 208, bx: 2, bw: 177, side: "right" },
-  }[pos];
-
+  const h = 54;
+  const bxList = [2, 3, 4, 5]; // global: 2..191, 203..392, 404..593, 605..794 -> 12px exact gaps!
+  const bx = bxList[idx];
+  const bw = 189;
   const styles = {
     mint: [t.mint, t.mintFg],
     amber: [t.amber, t.amberFg],
@@ -331,56 +293,24 @@ function buildActionSlice(mode, filename, label, variant, iconSvg, title, pos) {
   const el = esc(label);
   const et = esc(title);
 
-  const svg = `<svg width="${cfg.w}" height="${h}" viewBox="0 0 ${cfg.w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${et}">
+  const svg = `<svg width="200" height="${h}" viewBox="0 0 200 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${et}">
   <title>${et}</title>
-  ${backdropSlice(t, cfg.w, h, cfg.side)}
-  <rect x="${cfg.bx + 4}" y="10" width="${cfg.bw}" height="44" rx="8" fill="${t.shadow}" />
-  <rect x="${cfg.bx}" y="6" width="${cfg.bw}" height="44" rx="8" fill="${fill}" stroke="${t.border}" stroke-width="2" />
-  <g transform="translate(${cfg.bx + 14}, 18)">
+  <rect x="${bx + 4}" y="6" width="${bw}" height="44" rx="9" fill="${t.shadow}" />
+  <rect x="${bx}" y="2" width="${bw}" height="44" rx="9" fill="${fill}" stroke="${t.border}" stroke-width="2.2" />
+  <g transform="translate(${bx + 16}, 14)">
     ${iconSvg.replace(/CURRENT/g, fg)}
   </g>
-  <text x="${cfg.bx + cfg.bw / 2 + 12}" y="33" text-anchor="middle" fill="${fg}" font-family="${FONT_MONO}" font-weight="800" font-size="12" letter-spacing="0.3">${el}</text>
+  <text x="${bx + bw / 2 + 12}" y="29" text-anchor="middle" fill="${fg}" font-family="${FONT_MONO}" font-weight="800" font-size="12.5" letter-spacing="0.3">${el}</text>
 </svg>
 `;
   fs.writeFileSync(path.join(ASSETS_DIR, filename), svg, "utf8");
 }
 
-function buildSectionHeader(mode, num, title, rightLabel, rightPill = false) {
-  const t = THEMES[mode];
-  const h = 60;
-  const et = esc(title);
-  const er = esc(rightLabel);
-  const rightMarkup = rightPill
-    ? `<rect x="574" y="21" width="182" height="24" rx="5" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="665" y="37" text-anchor="middle" fill="${t.blueFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${er}</text>`
-    : `<text x="754" y="37.5" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="11.5">${er}</text>`;
-
-  return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${num} ${et}">
-  <title>${num} ${et}</title>
-  ${backdropFullBand(t, h, "mid")}
-  <rect x="29" y="17" width="747" height="40" rx="8" fill="${t.shadow}" />
-  <rect x="24" y="13" width="747" height="40" rx="8" fill="${t.header}" stroke="${t.border}" stroke-width="2" />
-  <rect x="34" y="21" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
-  <text x="51" y="37.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">${num}</text>
-  <text x="80" y="38.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">${et}</text>
-  ${rightMarkup}
-</svg>
-`;
-}
-
-function buildPinnedCard(mode, repo, idx, layout) {
-  // layout: "left" (400px, 50%), "right" (400px, 50%), or "full" (800px, 100%)
-  const t = THEMES[mode];
-  const h = 212;
-  const isFull = layout === "full";
-  const w = isFull ? 800 : 400;
-  // Exact 0.0px-error justified math: Left 24..391 (367px), 13px gap, Right 404..771 (367px) -> 747px total!
-  const cx = layout === "left" ? 24 : layout === "right" ? 4 : 24;
-  const cw = isFull ? 747 : 367;
+function renderRepoPanel(t, repo, idx, px, py, pw, ph, isFull) {
   const hasLive = Boolean(repo.homepageUrl);
   const lang = repo.primaryLanguage?.name || "Code";
   const rawDesc = repo.description || FALLBACK_DESCRIPTIONS[repo.name] || "Public repository by Rifgz24.";
-  const [line1, line2] = wrapTwoLines(rawDesc, isFull ? 88 : 42);
+  const [line1, line2] = wrapTwoLines(rawDesc, isFull ? 90 : 42);
 
   const badgeColors = [
     [t.amber, t.amberFg],
@@ -396,80 +326,146 @@ function buildPinnedCard(mode, repo, idx, layout) {
 
   const tagW = Math.max(82, topTag.length * 7.8 + 18);
   const langW = Math.max(88, lang.length * 7.8 + 20);
-  const starText = repo.stargazerCount > 0 ? `${repo.stargazerCount} STAR${repo.stargazerCount > 1 ? "S" : ""}` : "PUBLIC REPO";
+  const starText = repo.stargazerCount > 0 ? `${repo.stargazerCount} STAR${repo.stargazerCount > 1 ? "S" : ""}` : "PUBLIC";
 
-  const backdrop = isFull ? backdropFullBand(t, h, "mid") : backdropSlice(t, w, h, layout);
+  return `  <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="9" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
+  <rect x="${px + 14}" y="${py + 14}" width="${tagW.toFixed(0)}" height="22" rx="5" fill="${tbg}" stroke="${t.border}" stroke-width="1.4" />
+  <text x="${(px + 14 + tagW / 2).toFixed(1)}" y="${py + 29}" text-anchor="middle" fill="${tfg}" font-family="${FONT_MONO}" font-weight="800" font-size="10.5">${esc(topTag)}</text>
+  <text x="${px + pw - 14}" y="${py + 29}" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10.5">${esc(topRight)}</text>
 
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(repo.name)}: ${esc(rawDesc)}">
+  <text x="${px + 14}" y="${py + 66}" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="22" letter-spacing="-0.3">${esc(repo.name)}</text>
+  <text x="${px + 14}" y="${py + 91}" fill="${t.muted}" font-family="${FONT_SANS}" font-weight="500" font-size="13.5">${esc(line1)}</text>
+  <text x="${px + 14}" y="${py + 110}" fill="${t.muted}" font-family="${FONT_SANS}" font-weight="500" font-size="13.5">${esc(line2)}</text>
+
+  <rect x="${px + 14}" y="${py + ph - 38}" width="${langW.toFixed(0)}" height="24" rx="5" fill="${t.card}" stroke="${t.subtle}" stroke-width="1.5" />
+  <text x="${(px + 14 + langW / 2).toFixed(1)}" y="${py + ph - 22}" text-anchor="middle" fill="${t.ink}" font-family="${FONT_MONO}" font-weight="800" font-size="10.5">${esc(lang.toUpperCase())}</text>
+
+  <rect x="${px + 22 + langW}" y="${py + ph - 38}" width="78" height="24" rx="5" fill="${t.card}" stroke="${t.subtle}" stroke-width="1.5" />
+  <text x="${(px + 22 + langW + 39).toFixed(1)}" y="${py + ph - 22}" text-anchor="middle" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10">${starText}</text>
+
+  <rect x="${px + pw - 96}" y="${py + ph - 38}" width="82" height="24" rx="5" fill="${t.blue}" stroke="${t.border}" stroke-width="1.4" />
+  <text x="${px + pw - 55}" y="${py + ph - 22}" text-anchor="middle" fill="${t.blueFg}" font-family="${FONT_MONO}" font-weight="800" font-size="10">OPEN REPO</text>`;
+}
+
+// Unified Card 01: Header + 2 Pinned Repo panels inside ONE card (split horizontally 50%+50%, ZERO vertical seam!)
+function buildPinnedUnifiedSlice(mode, repo, idx, side, includeHeader, totalPinned) {
+  const t = THEMES[mode];
+  const h = includeHeader ? 248 : 202;
+  const w = side === "full" ? 800 : 400;
+  const py = includeHeader ? 62 : 16;
+  const ph = 166;
+  const countLabel = totalPinned === 1 ? "1 PINNED REPOSITORY" : `${totalPinned} PINNED REPOSITORIES`;
+
+  if (side === "full") {
+    const headerSvg = includeHeader
+      ? `<path d="M2 14C2 7.373 7.373 2 14 2H782C788.627 2 794 7.373 794 14V46H2V14Z" fill="${t.header}" />
+  <line x1="2" y1="46" x2="794" y2="46" stroke="${t.border}" stroke-width="2" />
+  <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
+  <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">01</text>
+  <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">PINNED PROJECTS</text>
+  <text x="776" y="28.5" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="11.5">${countLabel}</text>`
+      : "";
+
+    return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="01 Pinned Projects: ${esc(repo.name)}">
   <title>${esc(repo.name)}</title>
-  ${backdrop}
-  <rect x="${cx + 5}" y="11" width="${cw}" height="192" rx="11" fill="${t.shadow}" />
-  <rect x="${cx}" y="6" width="${cw}" height="192" rx="11" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
+  <rect x="7" y="7" width="792" height="${h - 12}" rx="12" fill="${t.shadow}" />
+  <rect x="2" y="2" width="792" height="${h - 12}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
+  ${headerSvg}
+${renderRepoPanel(t, repo, idx, 20, py, 756, ph, true)}
+</svg>
+`;
+  }
 
-  <path d="M${cx} 17C${cx} 10.925 ${cx + 4.925} 6 ${cx + 11} 6H${cx + cw - 11}C${cx + cw - 4.925} 6 ${cx + cw} 10.925 ${cx + cw} 17V46H${cx}V17Z" fill="${t.header}" />
-  <line x1="${cx}" y1="46" x2="${cx + cw}" y2="46" stroke="${t.border}" stroke-width="2" />
+  const cardH = h - 12; // 236 when includeHeader
+  if (side === "left") {
+    const headerSvg = includeHeader
+      ? `<path d="M2 14C2 7.373 7.373 2 14 2H400V46H2V14Z" fill="${t.header}" />
+  <line x1="2" y1="46" x2="400" y2="46" stroke="${t.border}" stroke-width="2" />
+  <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
+  <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">01</text>
+  <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">PINNED PROJECTS</text>`
+      : "";
 
-  <rect x="${cx + 14}" y="15" width="${tagW.toFixed(0)}" height="22" rx="5" fill="${tbg}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="${(cx + 14 + tagW / 2).toFixed(1)}" y="30" text-anchor="middle" fill="${tfg}" font-family="${FONT_MONO}" font-weight="800" font-size="10.5">${esc(topTag)}</text>
+    return `<svg width="400" height="${h}" viewBox="0 0 400 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="01 Pinned Projects: ${esc(repo.name)}">
+  <title>${esc(repo.name)}</title>
+  <!-- Left half of unified card shadow + body (flush at x=400) -->
+  <path d="M7 19C7 12.373 12.373 7 19 7H400V${cardH + 7}H19C12.373 ${cardH + 7} 7 ${cardH + 1.627} 7 ${cardH - 5}V19Z" fill="${t.shadow}" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H400V${cardH + 2}H14C7.373 ${cardH + 2} 2 ${cardH - 3.373} 2 ${cardH - 10}V14Z" fill="${t.card}" />
+  ${headerSvg}
+  <path d="M400 2H14C7.373 2 2 7.373 2 14V${cardH - 10}C2 ${cardH - 3.373} 7.373 ${cardH + 2} 14 ${cardH + 2}H400" stroke="${t.border}" stroke-width="2.2" fill="none" />
+${renderRepoPanel(t, repo, idx, 20, py, 368, ph, false)}
+</svg>
+`;
+  }
 
-  <text x="${cx + cw - 14}" y="30.5" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10.5">${esc(topRight)}</text>
+  // Right half (x=0..400, outer right border at x=394 -> global 794, shadow to 399 -> global 799)
+  const headerSvg = includeHeader
+    ? `<path d="M0 2H382C388.627 2 394 7.373 394 14V46H0V2Z" fill="${t.header}" />
+  <line x1="0" y1="46" x2="394" y2="46" stroke="${t.border}" stroke-width="2" />
+  <text x="376" y="28.5" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="11.5">${countLabel}</text>`
+    : "";
 
-  <text x="${cx + 18}" y="82" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="24" letter-spacing="-0.4">${esc(repo.name)}</text>
-  <text x="${cx + 18}" y="109" fill="${t.muted}" font-family="${FONT_SANS}" font-weight="500" font-size="14">${esc(line1)}</text>
-  <text x="${cx + 18}" y="129" fill="${t.muted}" font-family="${FONT_SANS}" font-weight="500" font-size="14">${esc(line2)}</text>
-
-  <!-- Footer spec row -->
-  <rect x="${cx + 18}" y="152" width="${langW.toFixed(0)}" height="26" rx="5" fill="${t.tray}" stroke="${t.subtle}" stroke-width="1.6" />
-  <text x="${(cx + 18 + langW / 2).toFixed(1)}" y="169" text-anchor="middle" fill="${t.ink}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${esc(lang.toUpperCase())}</text>
-
-  <rect x="${cx + 26 + langW}" y="152" width="102" height="26" rx="5" fill="${t.tray}" stroke="${t.subtle}" stroke-width="1.6" />
-  <text x="${(cx + 26 + langW + 51).toFixed(1)}" y="169" text-anchor="middle" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10.5">${starText}</text>
-
-  <rect x="${cx + cw - 102}" y="152" width="84" height="26" rx="5" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="${cx + cw - 60}" y="169" text-anchor="middle" fill="${t.blueFg}" font-family="${FONT_MONO}" font-weight="800" font-size="10.5">OPEN REPO</text>
+  return `<svg width="400" height="${h}" viewBox="0 0 400 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinned Project: ${esc(repo.name)}">
+  <title>${esc(repo.name)}</title>
+  <!-- Right half of unified card shadow + body (flush at x=0) -->
+  <path d="M0 7H387C393.627 7 399 12.373 399 19V${cardH - 5}C399 ${cardH + 1.627} 393.627 ${cardH + 7} 387 ${cardH + 7}H0V7Z" fill="${t.shadow}" />
+  <path d="M0 2H382C388.627 2 394 7.373 394 14V${cardH - 10}C394 ${cardH - 3.373} 388.627 ${cardH + 2} 382 ${cardH + 2}H0V2Z" fill="${t.card}" />
+  ${headerSvg}
+  <path d="M0 2H382C388.627 2 394 7.373 394 14V${cardH - 10}C394 ${cardH - 3.373} 388.627 ${cardH + 2} 382 ${cardH + 2}H0" stroke="${t.border}" stroke-width="2.2" fill="none" />
+${renderRepoPanel(t, repo, idx, 8, py, 368, ph, false)}
 </svg>
 `;
 }
 
-function buildStackCard(mode) {
+// Unified Card 02: Header + 3 Stack Columns in ONE SVG
+function buildStackUnified(mode) {
   const t = THEMES[mode];
-  const h = 212;
+  const h = 236;
   const cols = [
     ["WEB & FRONTEND", t.blue, t.blueFg, ["TypeScript & JavaScript", "Next.js 15 & React", "Vite, Tailwind & PWA"]],
     ["MOBILE & ANDROID", t.amber, t.amberFg, ["Capacitor (Web + Android)", "Kotlin & Gradle (KTS)", "CameraSwitchPatch"]],
     ["INFRA & TOOLING", t.mint, t.mintFg, ["Node.js, REST & GraphQL", "Vercel Edge (sin1)", "Git & GitHub Actions"]],
   ];
-  // Card x=24, width=747 -> 16px pad + 3 * 230 + 2 * 12.5 = 747
+  // 3 x 240 + 2 x 18 = 756px (x=20..776, exact 18px symmetric padding!)
   const blocks = cols.map(([heading, bg, fg, items], i) => {
-    const x = 40 + i * 242.5;
+    const x = 20 + i * 258;
     const lines = items
       .map((item, li) => {
-        const ly = 96 + li * 30;
-        return `    <rect x="${x + 14}" y="${ly - 9}" width="7" height="7" rx="1.5" fill="${bg}" />
+        const ly = 128 + li * 28;
+        return `    <rect x="${x + 14}" y="${ly - 8}" width="7" height="7" rx="1.5" fill="${bg}" />
     <text x="${x + 29}" y="${ly - 1}" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="600" font-size="13.5">${esc(item)}</text>`;
       })
       .join("\n");
     return `  <g>
-    <rect x="${x}" y="24" width="230" height="156" rx="9" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
-    <rect x="${x + 14}" y="38" width="152" height="24" rx="5" fill="${bg}" stroke="${t.border}" stroke-width="1.4" />
-    <text x="${x + 90}" y="54" text-anchor="middle" fill="${fg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${esc(heading)}</text>
+    <rect x="${x}" y="62" width="240" height="146" rx="9" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
+    <rect x="${x + 14}" y="76" width="154" height="24" rx="5" fill="${bg}" stroke="${t.border}" stroke-width="1.4" />
+    <text x="${x + 91}" y="92" text-anchor="middle" fill="${fg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${esc(heading)}</text>
 ${lines}
   </g>`;
   });
 
-  return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Technical Stack: Web and Frontend, Mobile and Android, Infra and Tooling">
-  <title>Technical Stack</title>
-  ${backdropFullBand(t, h, "mid")}
-  <rect x="29" y="11" width="747" height="192" rx="11" fill="${t.shadow}" />
-  <rect x="24" y="6" width="747" height="192" rx="11" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
+  return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="02 Technical Stack: Web and Frontend, Mobile and Android, Infra and Tooling">
+  <title>02 Technical Stack</title>
+  <rect x="7" y="7" width="792" height="224" rx="12" fill="${t.shadow}" />
+  <rect x="2" y="2" width="792" height="224" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
+
+  <path d="M2 14C2 7.373 7.373 2 14 2H782C788.627 2 794 7.373 794 14V46H2V14Z" fill="${t.header}" />
+  <line x1="2" y1="46" x2="794" y2="46" stroke="${t.border}" stroke-width="2" />
+
+  <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
+  <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">02</text>
+  <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">TECHNICAL STACK</text>
+  <text x="776" y="28.5" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="11.5">WEB / MOBILE / INFRA</text>
+
 ${blocks.join("\n")}
 </svg>
 `;
 }
 
-function buildContribCard(mode) {
+// Unified Card 03: Header + 12-Month Contribution Graph in ONE SVG
+function buildContribUnified(mode) {
   const t = THEMES[mode];
-  const h = 212;
+  const h = 236;
   const tilesMap = {
     NONE: t.emptyTile,
     FIRST_QUARTILE: t.t1,
@@ -478,9 +474,9 @@ function buildContribCard(mode) {
     FOURTH_QUARTILE: t.t4,
   };
   const rects = [];
-  const startX = 43;
-  const startY = 60;
-  const cell = 10.6;
+  const startX = 34;
+  const startY = 74;
+  const cell = 10.9;
   const gap = 2.8;
   weeks.slice(-53).forEach((week, wi) => {
     week.contributionDays.forEach((day, di) => {
@@ -501,47 +497,50 @@ function buildContribCard(mode) {
     .map((lv, i) => {
       const fill = tilesMap[lv];
       const stroke = lv === "NONE" ? t.emptyStroke : t.border;
-      return `    <rect x="${626 + i * 15}" y="170" width="11" height="11" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1" />`;
+      return `    <rect x="${646 + i * 15}" y="185" width="11" height="11" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1" />`;
     })
     .join("\n");
 
   return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="c-t c-d">
-  <title id="c-t">GitHub Contribution Graph for ${esc(user.login)}</title>
+  <title id="c-t">03 Contributions for ${esc(user.login)}</title>
   <desc id="c-d">Verified 12-month GitHub contribution graph showing ${totalContrib} contributions through ${lastDate}.</desc>
-  ${backdropFullBand(t, h, "mid")}
-  <rect x="29" y="11" width="747" height="192" rx="11" fill="${t.shadow}" />
-  <rect x="24" y="6" width="747" height="192" rx="11" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
+  <rect x="7" y="7" width="792" height="224" rx="12" fill="${t.shadow}" />
+  <rect x="2" y="2" width="792" height="224" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="2.2" />
 
-  <path d="M24 17C24 10.925 28.925 6 35 6H760C766.075 6 771 10.925 771 17V44H24V17Z" fill="${t.header}" />
-  <line x1="24" y1="44" x2="771" y2="44" stroke="${t.border}" stroke-width="2" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H782C788.627 2 794 7.373 794 14V46H2V14Z" fill="${t.header}" />
+  <line x1="2" y1="46" x2="794" y2="46" stroke="${t.border}" stroke-width="2" />
 
-  <text x="42" y="29.5" fill="${t.ink}" font-family="${FONT_MONO}" font-weight="800" font-size="12">12-MONTH CONTRIBUTION GRAPH</text>
+  <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
+  <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">03</text>
+  <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">CONTRIBUTIONS</text>
 
-  <rect x="574" y="14" width="180" height="22" rx="5" fill="${t.mint}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="664" y="29" text-anchor="middle" fill="${t.mintFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${totalContrib} CONTRIBUTIONS</text>
+  <rect x="596" y="12" width="180" height="24" rx="5" fill="${t.mint}" stroke="${t.border}" stroke-width="1.5" />
+  <text x="686" y="28" text-anchor="middle" fill="${t.mintFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${totalContrib} IN 12 MONTHS</text>
+
+  <rect x="20" y="62" width="756" height="146" rx="9" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
 
   <g>
 ${rects.join("\n")}
   </g>
 
-  <text x="43" y="179.5" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10.5">SYNCED FROM GITHUB GRAPHQL API (${lastDate})</text>
-  <text x="588" y="179.5" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10.5">LESS</text>
+  <text x="34" y="194.5" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10.5">SYNCED FROM GITHUB GRAPHQL API (${lastDate})</text>
+  <text x="608" y="194.5" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10.5">LESS</text>
 ${legendRects}
-  <text x="712" y="179.5" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10.5">MORE</text>
+  <text x="730" y="194.5" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="10.5">MORE</text>
 </svg>
 `;
 }
 
-function buildSocialSlice(mode, filename, platform, handle, variant, iconSvg, pos) {
+// Unified Card 04: Header (with Discord badge) + 4 clickable Social tiles in ONE card (4 x 25% horizontal, ZERO vertical seam!)
+function buildConnectUnifiedSlice(mode, filename, platform, handle, variant, iconSvg, idx) {
   const t = THEMES[mode];
-  const h = 68;
-  // Exact 0.0px-error justified math matching action bar: 24..771 (4 x 177px + 3 x 13px gaps)
-  const cfg = {
-    s1: { w: 208, bx: 24, bw: 177, side: "left" },
-    s2: { w: 192, bx: 6, bw: 177, side: "mid" },
-    s3: { w: 192, bx: 4, bw: 177, side: "mid" },
-    s4: { w: 208, bx: 2, bw: 177, side: "right" },
-  }[pos];
+  const h = 136;
+  const cardH = h - 12; // 124
+  // Exact 0.0px-error inner tile positions strictly inside each 0..200 slice:
+  // Global tiles (174px wide, 20px gaps, 18px outer inner pad): 20..194, 214..388, 408..582, 602..776
+  const txList = [20, 14, 8, 2];
+  const tx = txList[idx];
+  const tw = 174;
 
   const badgeColors = {
     coral: [t.coral, t.coralFg],
@@ -553,154 +552,190 @@ function buildSocialSlice(mode, filename, platform, handle, variant, iconSvg, po
   const ep = esc(platform);
   const eh = esc(handle);
 
-  const svg = `<svg width="${cfg.w}" height="${h}" viewBox="0 0 ${cfg.w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ep}: ${eh}">
+  let shell = "";
+  let headerContent = "";
+  if (idx === 0) {
+    shell = `
+  <path d="M7 19C7 12.373 12.373 7 19 7H200V${cardH + 7}H19C12.373 ${cardH + 7} 7 ${cardH + 1.627} 7 ${cardH - 5}V19Z" fill="${t.shadow}" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H200V${cardH + 2}H14C7.373 ${cardH + 2} 2 ${cardH - 3.373} 2 ${cardH - 10}V14Z" fill="${t.card}" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H200V46H2V14Z" fill="${t.header}" />
+  <line x1="2" y1="46" x2="200" y2="46" stroke="${t.border}" stroke-width="2" />
+  <path d="M200 2H14C7.373 2 2 7.373 2 14V${cardH - 10}C2 ${cardH - 3.373} 7.373 ${cardH + 2} 14 ${cardH + 2}H200" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
+    headerContent = `
+  <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
+  <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">04</text>
+  <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">CONNECT</text>`;
+  } else if (idx === 3) {
+    shell = `
+  <path d="M0 7H187C193.627 7 199 12.373 199 19V${cardH - 5}C199 ${cardH + 1.627} 193.627 ${cardH + 7} 187 ${cardH + 7}H0V7Z" fill="${t.shadow}" />
+  <path d="M0 2H182C188.627 2 194 7.373 194 14V${cardH - 10}C194 ${cardH - 3.373} 188.627 ${cardH + 2} 182 ${cardH + 2}H0V2Z" fill="${t.card}" />
+  <path d="M0 2H182C188.627 2 194 7.373 194 14V46H0V2Z" fill="${t.header}" />
+  <line x1="0" y1="46" x2="194" y2="46" stroke="${t.border}" stroke-width="2" />
+  <path d="M0 2H182C188.627 2 194 7.373 194 14V${cardH - 10}C194 ${cardH - 3.373} 188.627 ${cardH + 2} 182 ${cardH + 2}H0" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
+    headerContent = `
+  <rect x="8" y="12" width="168" height="24" rx="5" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
+  <text x="92" y="28" text-anchor="middle" fill="${t.blueFg}" font-family="${FONT_MONO}" font-weight="800" font-size="10.5">DISCORD: rifgggzzz_</text>`;
+  } else {
+    shell = `
+  <rect x="0" y="7" width="200" height="${cardH}" fill="${t.shadow}" />
+  <rect x="0" y="2" width="200" height="${cardH}" fill="${t.card}" />
+  <rect x="0" y="2" width="200" height="44" fill="${t.header}" />
+  <line x1="0" y1="2" x2="200" y2="2" stroke="${t.border}" stroke-width="2.2" />
+  <line x1="0" y1="46" x2="200" y2="46" stroke="${t.border}" stroke-width="2" />
+  <line x1="0" y1="${cardH + 2}" x2="200" y2="${cardH + 2}" stroke="${t.border}" stroke-width="2.2" />`;
+  }
+
+  const svg = `<svg width="200" height="${h}" viewBox="0 0 200 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ep}: ${eh}">
   <title>${ep} ${eh}</title>
-  ${backdropSlice(t, cfg.w, h, cfg.side)}
-  <rect x="${cfg.bx + 4}" y="10" width="${cfg.bw}" height="50" rx="9" fill="${t.shadow}" />
-  <rect x="${cfg.bx}" y="6" width="${cfg.bw}" height="50" rx="9" fill="${t.card}" stroke="${t.border}" stroke-width="2" />
-  <rect x="${cfg.bx + 10}" y="15" width="32" height="32" rx="6" fill="${ib}" stroke="${t.border}" stroke-width="1.5" />
-  <g transform="translate(${cfg.bx + 16}, 21)">
+  ${shell}
+  ${headerContent}
+  <rect x="${tx}" y="60" width="${tw}" height="50" rx="8" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
+  <rect x="${tx + 10}" y="69" width="32" height="32" rx="6" fill="${ib}" stroke="${t.border}" stroke-width="1.5" />
+  <g transform="translate(${tx + 16}, 75)">
     ${iconSvg.replace(/CURRENT/g, ifg)}
   </g>
-  <text x="${cfg.bx + 52}" y="28" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="800" font-size="10.5">${ep}</text>
-  <text x="${cfg.bx + 52}" y="45" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="700" font-size="13">${eh}</text>
+  <text x="${tx + 50}" y="82" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="800" font-size="10">${ep}</text>
+  <text x="${tx + 50}" y="99" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="700" font-size="12.5">${eh}</text>
 </svg>
 `;
   fs.writeFileSync(path.join(ASSETS_DIR, filename), svg, "utf8");
 }
 
-function buildBottomCap(mode) {
-  const t = THEMES[mode];
-  const h = 24;
-  return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="">
-  ${backdropFullBand(t, h, "bottom")}
-</svg>
-`;
-}
-
-// Clean old generated assets before writing fresh set
+// Clear stale assets
 for (const f of fs.readdirSync(ASSETS_DIR)) {
   if (f.endsWith(".svg")) fs.unlinkSync(path.join(ASSETS_DIR, f));
 }
 
-const pinnedCountLabel =
-  pinnedRepos.length === 1 ? "1 PINNED REPOSITORY" : `${pinnedRepos.length} PINNED REPOSITORIES`;
-
 for (const m of ["light", "dark"]) {
   fs.writeFileSync(path.join(ASSETS_DIR, `hero-${m}.svg`), buildHero(m), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, `sec-projects-${m}.svg`), buildSectionHeader(m, "01", "PINNED PROJECTS", pinnedCountLabel), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, `sec-stack-${m}.svg`), buildSectionHeader(m, "02", "TECHNICAL STACK", "WEB / MOBILE / INFRA"), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, `sec-activity-${m}.svg`), buildSectionHeader(m, "03", "CONTRIBUTIONS", `${totalContrib} IN 12 MONTHS`), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, `sec-connect-${m}.svg`), buildSectionHeader(m, "04", "CONNECT & SOCIALS", "DISCORD: rifgggzzz_", true), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, `stack-${m}.svg`), buildStackCard(m), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, `contrib-${m}.svg`), buildContribCard(m), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, `backdrop-bottom-${m}.svg`), buildBottomCap(m), "utf8");
+  fs.writeFileSync(path.join(ASSETS_DIR, `stack-${m}.svg`), buildStackUnified(m), "utf8");
+  fs.writeFileSync(path.join(ASSETS_DIR, `contrib-${m}.svg`), buildContribUnified(m), "utf8");
 
   buildActionSlice(
     m, `btn-demo-${m}.svg`, "LIVE: TBDLER", "mint",
     '<polygon points="2,2 14,10 2,18" fill="CURRENT" />',
-    "Open live TBDLER app", "s1"
+    "Open live TBDLER app", 0
   );
   buildActionSlice(
     m, `btn-repos-${m}.svg`, "ALL REPOS", "amber",
     '<rect x="2" y="2" width="14" height="16" rx="2" stroke="CURRENT" stroke-width="2.2" fill="none" /><line x1="5" y1="7" x2="13" y2="7" stroke="CURRENT" stroke-width="2" />',
-    "Browse all GitHub repositories", "s2"
+    "Browse all GitHub repositories", 1
   );
   buildActionSlice(
     m, `btn-email-${m}.svg`, "EMAIL ME", "blue",
     '<rect x="1" y="3" width="18" height="14" rx="2.5" stroke="CURRENT" stroke-width="2.1" fill="none" /><path d="M2.5 5L10 11L17.5 5" stroke="CURRENT" stroke-width="2" fill="none" />',
-    "Email zorifki24@gmail.com", "s3"
+    "Email zorifki24@gmail.com", 2
   );
   buildActionSlice(
     m, `btn-discuss-${m}.svg`, "DISCUSSIONS", "card",
     '<rect x="1" y="2" width="18" height="13" rx="3" stroke="CURRENT" stroke-width="2.1" fill="none" /><polygon points="5,15 5,20 10,15" fill="CURRENT" />',
-    "Open GitHub Discussions", "s4"
+    "Open GitHub Discussions", 3
   );
 
-  buildSocialSlice(
-    m, `soc-instagram-${m}.svg`, "INSTAGRAM", "@rifgz.ae", "coral",
-    '<rect x="1" y="1" width="18" height="18" rx="5" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="10" cy="10" r="4" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="15" cy="5" r="1.3" fill="CURRENT" />',
-    "s1"
-  );
-  buildSocialSlice(
-    m, `soc-tiktok-${m}.svg`, "TIKTOK", "@rifgz_", "amber",
-    '<path d="M12.5 2V13.8C12.5 16 10.8 17.6 8.6 17.6C6.4 17.6 4.8 16 4.8 13.8C4.8 11.6 6.4 10 8.6 10H9.4V12.4H8.6C7.8 12.4 7.2 13 7.2 13.8C7.2 14.6 7.8 15.2 8.6 15.2C9.4 15.2 10.1 14.6 10.1 13.8V2H12.5ZM12.5 4.2C13.6 5.8 15.2 6.8 17.2 6.9V9.3C15.3 9.2 13.7 8.4 12.5 7.2V4.2Z" fill="CURRENT" />',
-    "s2"
-  );
-  buildSocialSlice(
-    m, `soc-telegram-${m}.svg`, "TELEGRAM", "@lumiii01", "blue",
-    '<polygon points="18,2 1.5,9 7.8,11.6 15.6,5 9.8,12.8 9.8,17.5 12.8,14.2 16,16.8" fill="CURRENT" />',
-    "s3"
-  );
-  buildSocialSlice(
-    m, `soc-email-${m}.svg`, "EMAIL", "zorifki24", "mint",
-    '<rect x="1" y="3.5" width="18" height="13" rx="2.5" stroke="CURRENT" stroke-width="2" fill="none" /><path d="M2 5L10 11L18 5" stroke="CURRENT" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />',
-    "s4"
-  );
-
-  // Dynamic Pinned Repos (2-column pairs 50%+50%, or 100% if odd last card)
   for (let i = 0; i < pinnedRepos.length; i += 2) {
     const r1 = pinnedRepos[i];
     const r2 = pinnedRepos[i + 1];
+    const isFirstRow = i === 0;
     if (r2) {
-      fs.writeFileSync(path.join(ASSETS_DIR, `pinned-${slugify(r1.name)}-${m}.svg`), buildPinnedCard(m, r1, i, "left"), "utf8");
-      fs.writeFileSync(path.join(ASSETS_DIR, `pinned-${slugify(r2.name)}-${m}.svg`), buildPinnedCard(m, r2, i + 1, "right"), "utf8");
+      fs.writeFileSync(
+        path.join(ASSETS_DIR, `pinned-${slugify(r1.name)}-${m}.svg`),
+        buildPinnedUnifiedSlice(m, r1, i, "left", isFirstRow, pinnedRepos.length),
+        "utf8"
+      );
+      fs.writeFileSync(
+        path.join(ASSETS_DIR, `pinned-${slugify(r2.name)}-${m}.svg`),
+        buildPinnedUnifiedSlice(m, r2, i + 1, "right", isFirstRow, pinnedRepos.length),
+        "utf8"
+      );
     } else {
-      fs.writeFileSync(path.join(ASSETS_DIR, `pinned-${slugify(r1.name)}-${m}.svg`), buildPinnedCard(m, r1, i, "full"), "utf8");
+      fs.writeFileSync(
+        path.join(ASSETS_DIR, `pinned-${slugify(r1.name)}-${m}.svg`),
+        buildPinnedUnifiedSlice(m, r1, i, "full", isFirstRow, pinnedRepos.length),
+        "utf8"
+      );
     }
   }
+
+  buildConnectUnifiedSlice(
+    m, `soc-instagram-${m}.svg`, "INSTAGRAM", "@rifgz.ae", "coral",
+    '<rect x="1" y="1" width="18" height="18" rx="5" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="10" cy="10" r="4" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="15" cy="5" r="1.3" fill="CURRENT" />',
+    0
+  );
+  buildConnectUnifiedSlice(
+    m, `soc-tiktok-${m}.svg`, "TIKTOK", "@rifgz_", "amber",
+    '<path d="M12.5 2V13.8C12.5 16 10.8 17.6 8.6 17.6C6.4 17.6 4.8 16 4.8 13.8C4.8 11.6 6.4 10 8.6 10H9.4V12.4H8.6C7.8 12.4 7.2 13 7.2 13.8C7.2 14.6 7.8 15.2 8.6 15.2C9.4 15.2 10.1 14.6 10.1 13.8V2H12.5ZM12.5 4.2C13.6 5.8 15.2 6.8 17.2 6.9V9.3C15.3 9.2 13.7 8.4 12.5 7.2V4.2Z" fill="CURRENT" />',
+    1
+  );
+  buildConnectUnifiedSlice(
+    m, `soc-telegram-${m}.svg`, "TELEGRAM", "@lumiii01", "blue",
+    '<polygon points="18,2 1.5,9 7.8,11.6 15.6,5 9.8,12.8 9.8,17.5 12.8,14.2 16,16.8" fill="CURRENT" />',
+    2
+  );
+  buildConnectUnifiedSlice(
+    m, `soc-email-${m}.svg`, "EMAIL", "zorifki24", "mint",
+    '<rect x="1" y="3.5" width="18" height="13" rx="2.5" stroke="CURRENT" stroke-width="2" fill="none" /><path d="M2 5L10 11L18 5" stroke="CURRENT" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />',
+    3
+  );
 }
 
-// Helper for zero-whitespace inline <picture> tags so 50%+50% and 26%+24%+24%+26% NEVER wrap!
 function pic(base, alt, widthAttr, href = null) {
   const inner = `<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${base}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/${base}-light.svg"><img src="./assets/${base}-light.svg" alt="${esc(alt)}" width="${widthAttr}"></picture>`;
   return href ? `<a href="${href}">${inner}</a>` : inner;
 }
 
-const pinnedRows = [];
+const pinnedBlocks = [];
 for (let i = 0; i < pinnedRepos.length; i += 2) {
   const r1 = pinnedRepos[i];
   const r2 = pinnedRepos[i + 1];
   const d1 = r1.description || FALLBACK_DESCRIPTIONS[r1.name] || "Pinned repository";
   if (r2) {
     const d2 = r2.description || FALLBACK_DESCRIPTIONS[r2.name] || "Pinned repository";
-    pinnedRows.push(
-      pic(`pinned-${slugify(r1.name)}`, `${r1.name}: ${d1}`, "50%", r1.url) +
-      pic(`pinned-${slugify(r2.name)}`, `${r2.name}: ${d2}`, "50%", r2.url)
+    pinnedBlocks.push(
+      `<p align="center">\n${pic(`pinned-${slugify(r1.name)}`, `01 Pinned Projects: ${r1.name} (${d1})`, "50%", r1.url)}${pic(`pinned-${slugify(r2.name)}`, `${r2.name} (${d2})`, "50%", r2.url)}\n</p>`
     );
   } else {
-    pinnedRows.push(pic(`pinned-${slugify(r1.name)}`, `${r1.name}: ${d1}`, "100%", r1.url));
+    pinnedBlocks.push(
+      `<p align="center">\n${pic(`pinned-${slugify(r1.name)}`, `01 Pinned Projects: ${r1.name} (${d1})`, "100%", r1.url)}\n</p>`
+    );
   }
 }
 
 const actionRow =
-  pic("btn-demo", "Open live TBDLER web application", "26%", "https://tbdler.vercel.app") +
-  pic("btn-repos", "Browse all GitHub repositories", "24%", `https://github.com/${USERNAME}?tab=repositories`) +
-  pic("btn-email", "Send email to zorifki24@gmail.com", "24%", "mailto:zorifki24@gmail.com") +
-  pic("btn-discuss", "Open GitHub Discussions", "26%", `https://github.com/${USERNAME}/${USERNAME}/discussions`);
+  pic("btn-demo", "Open live TBDLER web application", "25%", "https://tbdler.vercel.app") +
+  pic("btn-repos", "Browse all GitHub repositories", "25%", `https://github.com/${USERNAME}?tab=repositories`) +
+  pic("btn-email", "Send email to zorifki24@gmail.com", "25%", "mailto:zorifki24@gmail.com") +
+  pic("btn-discuss", "Open GitHub Discussions", "25%", `https://github.com/${USERNAME}/${USERNAME}/discussions`);
 
-const socialRow =
-  pic("soc-instagram", "Instagram @rifgz.ae", "26%", "https://instagram.com/rifgz.ae") +
-  pic("soc-tiktok", "TikTok @rifgz_", "24%", "https://tiktok.com/@rifgz_") +
-  pic("soc-telegram", "Telegram @lumiii01", "24%", "https://t.me/lumiii01") +
-  pic("soc-email", "Email zorifki24@gmail.com", "26%", "mailto:zorifki24@gmail.com");
+const connectRow =
+  pic("soc-instagram", "04 Connect: Instagram @rifgz.ae", "25%", "https://instagram.com/rifgz.ae") +
+  pic("soc-tiktok", "TikTok @rifgz_", "25%", "https://tiktok.com/@rifgz_") +
+  pic("soc-telegram", "Telegram @lumiii01", "25%", "https://t.me/lumiii01") +
+  pic("soc-email", "Email zorifki24@gmail.com, Discord rifgggzzz_", "25%", "mailto:zorifki24@gmail.com");
 
-const readmeOut = `<div align="center">
-${pic("hero", `rifgzAe (@${user.login}) Full-Stack Web and Mobile Developer`, "100%")}<br>
-${actionRow}<br>
-${pic("sec-projects", "01 Pinned Projects", "100%")}<br>
+const readmeOut = `<p align="center">
+${pic("hero", `rifgzAe (@${user.login}) Full-Stack Web and Mobile Developer`, "100%")}
+</p>
+
+<p align="center">
+${actionRow}
+</p>
+
 <!-- PINNED:START -->
-${pinnedRows.join("<br>\n")}
-<!-- PINNED:END --><br>
-${pic("sec-stack", "02 Technical Stack", "100%")}<br>
-${pic("stack", "Technical Stack: Web and Frontend, Mobile and Android, Infra and Tooling", "100%", `https://github.com/${USERNAME}/CameraSwitchPatch`)}<br>
-${pic("sec-activity", "03 Contributions", "100%")}<br>
-${pic("contrib", `Verified 12-month GitHub contribution graph for ${user.login}`, "100%")}<br>
-${pic("sec-connect", "04 Connect and Socials, Discord rifgggzzz_", "100%")}<br>
-${socialRow}<br>
-${pic("backdrop-bottom", "", "100%")}
-</div>
+${pinnedBlocks.join("\n\n")}
+<!-- PINNED:END -->
+
+<p align="center">
+${pic("stack", "02 Technical Stack: Web and Frontend, Mobile and Android, Infra and Tooling", "100%", `https://github.com/${USERNAME}/CameraSwitchPatch`)}
+</p>
+
+<p align="center">
+${pic("contrib", `03 Contributions: ${totalContrib} verified GitHub contributions in 12 months`, "100%")}
+</p>
+
+<p align="center">
+${connectRow}
+</p>
 `;
 
 fs.writeFileSync(README_PATH, readmeOut, "utf8");
-console.log(`Synced ${pinnedRepos.length} pinned repos (${pinnedRepos.map((r) => r.name).join(", ")}) and ${totalContrib} contributions into unified 800px Master Backdrop.`);
+console.log(`Synced ${pinnedRepos.length} pinned repos into unified self-contained cards (exact 792px track across all 6 blocks).`);
