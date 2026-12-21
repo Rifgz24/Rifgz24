@@ -24,3 +24,13 @@
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+## Featured Projects
+
+| Project | Description | Stack |
+| --- | --- | --- |
+| [**TBDLER**](https://github.com/Rifgz24/TBDLER) | TeraBox link resolver, folder browser, HLS media player, and ZIP exporter | Next.js, TypeScript, Tailwind CSS, PWA |
+| [**auto-subtitle-generator**](https://github.com/Rifgz24/auto-subtitle-generator) | Automated subtitle generation workflow | JavaScript |
+| [**vega-providers**](https://github.com/Rifgz24/vega-providers) | Provider modules and extensions | TypeScript |
+| [**sci-calc**](https://github.com/Rifgz24/sci-calc) | Scientific calculator web app | TypeScript |
+| [**celebrate-template**](https://github.com/Rifgz24/celebrate-template) | Lightweight web template for celebrating special occasions | HTML, CSS |
+| [**CameraSwitchPatch**](https://github.com/Rifgz24/CameraSwitchPatch) | Camera switch utility patch | HTML |
