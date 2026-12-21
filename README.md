@@ -5,7 +5,7 @@
 ## About Me
 
 - Building full-stack web apps and browser utilities with **TypeScript**, **Next.js**, and **Tailwind CSS**
-- Focused on practical tools — media players, subtitle automation, link resolvers, and lightweight PWAs
+- Focused on practical tools, media players, subtitle automation, link resolvers, and lightweight PWAs
 - Always exploring cleaner UI workflows and open-source tooling
 
 <p align="center">
