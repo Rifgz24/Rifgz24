@@ -550,17 +550,24 @@ ${legendRects}
 `;
 }
 
-// 2x3 Colorful Social Grid (33% + 34% + 33% = 100%, 264 + 272 + 264 = 800px)
-// Exact 0.0px-error alignment with all cards: x=2..794 (792px = 3 * 256px + 2 * 12px gaps)
-function buildSocialCard(mode, base, platform, handle, variant, iconSvg, colIdx) {
+// Unified Card 04 CONNECT: Integrated header + 2x3 colorful social tiles inside ONE card shell
+// Row 0 (top): rounded top corners + 04 CONNECT header + Row 1 tiles (Instagram, Threads, TikTok)
+// Row 1 (bottom): continues outer walls + Row 2 tiles (Discord, Telegram, Email) + rounded bottom corners
+// Exact 0.0px-error symmetric math on 800px canvas (outer x=2..794, inner pad 18px -> x=20..776):
+// 3 tiles x 236px + 2 gaps x 24px = 756px; strictly inside 264 / 272 / 264 (33% / 34% / 33%) slices!
+function buildSocialCard(mode, base, platform, handle, variant, iconSvg, colIdx, rowIdx) {
   const t = THEMES[mode];
   const cfg = [
-    { w: 264, bx: 2 },
-    { w: 272, bx: 6 },
-    { w: 264, bx: 2 },
+    { w: 264, tx: 20 },
+    { w: 272, tx: 16 },
+    { w: 264, tx: 4 },
   ][colIdx];
-  const bw = 256;
-  const h = 64;
+  const tw = 236;
+  const isTop = rowIdx === 0;
+  const h = isTop ? 120 : 84;
+  const ty = isTop ? 60 : 6;
+  const th = 52;
+  const cardBot = 74; // bottom row card bottom y=74 (shadow y=79, 5px air to h=84? make h=82 -> 3px air!)
 
   const styles = {
     coral: [t.coral, t.coralFg],
@@ -574,19 +581,91 @@ function buildSocialCard(mode, base, platform, handle, variant, iconSvg, colIdx)
   const ep = esc(platform);
   const eh = esc(handle);
 
-  const svg = `<svg width="${cfg.w}" height="${h}" viewBox="0 0 ${cfg.w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ep}: ${eh}">
+  const w = cfg.w;
+  const rEdge = w - 6; // 258 in col 2 -> global 536 + 258 = 794!
+  const sEdge = w - 1; // 263 in col 2 -> global 536 + 263 = 799!
+  let shell = "";
+  let headerContent = "";
+
+  if (isTop) {
+    if (colIdx === 0) {
+      shell = `
+  <path d="M7 19C7 12.373 12.373 7 19 7H${w}V${h}H7V19Z" fill="${t.shadow}" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H${w}V${h}H2V14Z" fill="${t.card}" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H${w}V46H2V14Z" fill="${t.header}" />
+  <line x1="2" y1="46" x2="${w}" y2="46" stroke="${t.border}" stroke-width="2" />
+  <path d="M${w} 2H14C7.373 2 2 7.373 2 14V${h}" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
+      headerContent = `
+  <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
+  <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">04</text>
+  <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">CONNECT</text>`;
+    } else if (colIdx === 2) {
+      shell = `
+  <path d="M0 7H${sEdge - 12}C${sEdge - 5.373} 7 ${sEdge} 12.373 ${sEdge} 19V${h}H0V7Z" fill="${t.shadow}" />
+  <path d="M0 2H${rEdge - 12}C${rEdge - 5.373} 2 ${rEdge} 7.373 ${rEdge} 14V${h}H0V2Z" fill="${t.card}" />
+  <path d="M0 2H${rEdge - 12}C${rEdge - 5.373} 2 ${rEdge} 7.373 ${rEdge} 14V46H0V2Z" fill="${t.header}" />
+  <line x1="0" y1="46" x2="${rEdge}" y2="46" stroke="${t.border}" stroke-width="2" />
+  <path d="M0 2H${rEdge - 12}C${rEdge - 5.373} 2 ${rEdge} 7.373 ${rEdge} 14V${h}" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
+      headerContent = `
+  <text x="${rEdge - 18}" y="28.5" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="11.5">DIRECT CHANNELS</text>`;
+    } else {
+      shell = `
+  <rect x="0" y="7" width="${w}" height="${h - 7}" fill="${t.shadow}" />
+  <rect x="0" y="2" width="${w}" height="${h - 2}" fill="${t.card}" />
+  <rect x="0" y="2" width="${w}" height="44" fill="${t.header}" />
+  <line x1="0" y1="2" x2="${w}" y2="2" stroke="${t.border}" stroke-width="2.2" />
+  <line x1="0" y1="46" x2="${w}" y2="46" stroke="${t.border}" stroke-width="2" />`;
+    }
+  } else {
+    const bh = 82;
+    if (colIdx === 0) {
+      shell = `
+  <path d="M7 0H${w}V${cardBot + 5}H19C12.373 ${cardBot + 5} 7 ${cardBot - 0.373} 7 ${cardBot - 7}V0Z" fill="${t.shadow}" />
+  <path d="M2 0H${w}V${cardBot}H14C7.373 ${cardBot} 2 ${cardBot - 5.373} 2 ${cardBot - 12}V0Z" fill="${t.card}" />
+  <path d="M2 0V${cardBot - 12}C2 ${cardBot - 5.373} 7.373 ${cardBot} 14 ${cardBot}H${w}" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
+    } else if (colIdx === 2) {
+      shell = `
+  <path d="M0 0H${sEdge}V${cardBot - 7}C${sEdge} ${cardBot - 0.373} ${sEdge - 5.373} ${cardBot + 5} ${sEdge - 12} ${cardBot + 5}H0V0Z" fill="${t.shadow}" />
+  <path d="M0 0H${rEdge}V${cardBot - 12}C${rEdge} ${cardBot - 5.373} ${rEdge - 5.373} ${cardBot} ${rEdge - 12} ${cardBot}H0V0Z" fill="${t.card}" />
+  <path d="M${rEdge} 0V${cardBot - 12}C${rEdge} ${cardBot - 5.373} ${rEdge - 5.373} ${cardBot} ${rEdge - 12} ${cardBot}H0" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
+    } else {
+      shell = `
+  <rect x="0" y="0" width="${w}" height="${cardBot + 5}" fill="${t.shadow}" />
+  <rect x="0" y="0" width="${w}" height="${cardBot}" fill="${t.card}" />
+  <line x1="0" y1="${cardBot}" x2="${w}" y2="${cardBot}" stroke="${t.border}" stroke-width="2.2" />`;
+    }
+    const svgBot = `<svg width="${w}" height="${bh}" viewBox="0 0 ${w} ${bh}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ep}: ${eh}">
   <title>${ep} ${eh}</title>
-  <rect x="${cfg.bx + 5}" y="7" width="${bw}" height="54" rx="10" fill="${t.shadow}" />
-  <rect x="${cfg.bx}" y="2" width="${bw}" height="54" rx="10" fill="${fill}" stroke="${t.border}" stroke-width="2.2" />
-  <rect x="${cfg.bx + 12}" y="11" width="36" height="36" rx="7" fill="${t.card}" stroke="${t.border}" stroke-width="1.6" />
-  <g transform="translate(${cfg.bx + 20}, 19)">
+  ${shell}
+  <rect x="${cfg.tx + 3}" y="${ty + 3}" width="${tw}" height="${th}" rx="9" fill="${t.shadow}" />
+  <rect x="${cfg.tx}" y="${ty}" width="${tw}" height="${th}" rx="9" fill="${fill}" stroke="${t.border}" stroke-width="2" />
+  <rect x="${cfg.tx + 10}" y="${ty + 9}" width="34" height="34" rx="7" fill="${t.card}" stroke="${t.border}" stroke-width="1.5" />
+  <g transform="translate(${cfg.tx + 17}, ${ty + 16})">
     ${iconSvg.replace(/CURRENT/g, t.ink)}
   </g>
-  <text x="${cfg.bx + 60}" y="25.5" fill="${fg}" font-family="${FONT_MONO}" font-weight="900" font-size="11" letter-spacing="0.5">${ep}</text>
-  <text x="${cfg.bx + 60}" y="44" fill="${fg}" font-family="${FONT_SANS}" font-weight="800" font-size="14.5">${eh}</text>
+  <text x="${cfg.tx + 54}" y="${ty + 23}" fill="${fg}" font-family="${FONT_MONO}" font-weight="900" font-size="10.5" letter-spacing="0.4">${ep}</text>
+  <text x="${cfg.tx + 54}" y="${ty + 40.5}" fill="${fg}" font-family="${FONT_SANS}" font-weight="800" font-size="13.5">${eh}</text>
 </svg>
 `;
-  saveSvg(base, mode, svg);
+    saveSvg(base, mode, svgBot);
+    return;
+  }
+
+  const svgTop = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ep}: ${eh}">
+  <title>${ep} ${eh}</title>
+  ${shell}
+  ${headerContent}
+  <rect x="${cfg.tx + 3}" y="${ty + 3}" width="${tw}" height="${th}" rx="9" fill="${t.shadow}" />
+  <rect x="${cfg.tx}" y="${ty}" width="${tw}" height="${th}" rx="9" fill="${fill}" stroke="${t.border}" stroke-width="2" />
+  <rect x="${cfg.tx + 10}" y="${ty + 9}" width="34" height="34" rx="7" fill="${t.card}" stroke="${t.border}" stroke-width="1.5" />
+  <g transform="translate(${cfg.tx + 17}, ${ty + 16})">
+    ${iconSvg.replace(/CURRENT/g, t.ink)}
+  </g>
+  <text x="${cfg.tx + 54}" y="${ty + 23}" fill="${fg}" font-family="${FONT_MONO}" font-weight="900" font-size="10.5" letter-spacing="0.4">${ep}</text>
+  <text x="${cfg.tx + 54}" y="${ty + 40.5}" fill="${fg}" font-family="${FONT_SANS}" font-weight="800" font-size="13.5">${eh}</text>
+</svg>
+`;
+  saveSvg(base, mode, svgTop);
 }
 
 // Clear stale assets
@@ -632,37 +711,37 @@ for (const m of ["light", "dark"]) {
     }
   }
 
-  // Row 1: Instagram (Coral) | Threads (Amber) | TikTok (Mint)
+  // Row 1 (inside 04 CONNECT top half): Instagram (Coral) | Threads (Amber) | TikTok (Mint)
   buildSocialCard(
     m, "soc-instagram", "INSTAGRAM", "@rifgz.ae", "coral",
     '<rect x="1" y="1" width="18" height="18" rx="5" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="10" cy="10" r="4" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="15" cy="5" r="1.3" fill="CURRENT" />',
-    0
+    0, 0
   );
   buildSocialCard(
     m, "soc-threads", "THREADS", "@rifgz.ae", "amber",
     '<circle cx="10" cy="10" r="8.2" stroke="CURRENT" stroke-width="1.9" fill="none" /><path d="M13.2 9.5C13.2 7.6 11.9 6.5 10 6.5C8 6.5 6.8 7.8 6.8 9.8C6.8 11.7 8 13 9.9 13C11.4 13 12.6 12.2 13 10.9M13.2 9.5V11.2C13.2 12.3 13.8 13 14.8 13" stroke="CURRENT" stroke-width="1.8" stroke-linecap="round" fill="none" />',
-    1
+    1, 0
   );
   buildSocialCard(
     m, "soc-tiktok", "TIKTOK", "@rifgz_", "mint",
     '<path d="M12.5 2V13.8C12.5 16 10.8 17.6 8.6 17.6C6.4 17.6 4.8 16 4.8 13.8C4.8 11.6 6.4 10 8.6 10H9.4V12.4H8.6C7.8 12.4 7.2 13 7.2 13.8C7.2 14.6 7.8 15.2 8.6 15.2C9.4 15.2 10.1 14.6 10.1 13.8V2H12.5ZM12.5 4.2C13.6 5.8 15.2 6.8 17.2 6.9V9.3C15.3 9.2 13.7 8.4 12.5 7.2V4.2Z" fill="CURRENT" />',
-    2
+    2, 0
   );
-  // Row 2: Discord (Blue) | Telegram (Cyan) | Email (Warm Butter)
+  // Row 2 (inside 04 CONNECT bottom half): Discord (Blue) | Telegram (Cyan) | Email (Warm Butter)
   buildSocialCard(
     m, "soc-discord", "DISCORD", "rifgggzzz_", "blue",
     '<rect x="1.5" y="4" width="17" height="12" rx="4" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="7.5" cy="10" r="1.6" fill="CURRENT" /><circle cx="12.5" cy="10" r="1.6" fill="CURRENT" />',
-    0
+    0, 1
   );
   buildSocialCard(
     m, "soc-telegram", "TELEGRAM", "@lumiii01", "cyan",
     '<polygon points="18,2 1.5,9 7.8,11.6 15.6,5 9.8,12.8 9.8,17.5 12.8,14.2 16,16.8" fill="CURRENT" />',
-    1
+    1, 1
   );
   buildSocialCard(
     m, "soc-email", "EMAIL", "zorifki24", "butter",
     '<rect x="1" y="3.5" width="18" height="13" rx="2.5" stroke="CURRENT" stroke-width="2" fill="none" /><path d="M2 5L10 11L18 5" stroke="CURRENT" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />',
-    2
+    2, 1
   );
 }
 
@@ -715,8 +794,7 @@ ${pinnedBlocks.join("<br>\n")}
 <!-- PINNED:END --><br>
 ${pic("stack", "02 Technical Stack: Web and Frontend, Systems and Mobile, Infra and Tooling", "100%")}<br>
 ${pic("contrib", `03 Contributions: ${totalContrib} verified GitHub contributions in 12 months`, "100%")}<br>
-${connectRow1}<br>
-${connectRow2}
+${connectRow1}${connectRow2}
 </div>
 `;
 

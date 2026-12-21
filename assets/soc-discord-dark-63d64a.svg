@@ -1,0 +1,15 @@
+<svg width="264" height="82" viewBox="0 0 264 82" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DISCORD: rifgggzzz_">
+  <title>DISCORD rifgggzzz_</title>
+  
+  <path d="M7 0H264V79H19C12.373 79 7 73.627 7 67V0Z" fill="#070A10" />
+  <path d="M2 0H264V74H14C7.373 74 2 68.627 2 62V0Z" fill="#1C2433" />
+  <path d="M2 0V62C2 68.627 7.373 74 14 74H264" stroke="#6B7E9E" stroke-width="2.2" fill="none" />
+  <rect x="23" y="9" width="236" height="52" rx="9" fill="#070A10" />
+  <rect x="20" y="6" width="236" height="52" rx="9" fill="#75A8FF" stroke="#6B7E9E" stroke-width="2" />
+  <rect x="30" y="15" width="34" height="34" rx="7" fill="#1C2433" stroke="#6B7E9E" stroke-width="1.5" />
+  <g transform="translate(37, 22)">
+    <rect x="1.5" y="4" width="17" height="12" rx="4" stroke="#F8FAFC" stroke-width="2" fill="none" /><circle cx="7.5" cy="10" r="1.6" fill="#F8FAFC" /><circle cx="12.5" cy="10" r="1.6" fill="#F8FAFC" />
+  </g>
+  <text x="74" y="29" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="900" font-size="10.5" letter-spacing="0.4">DISCORD</text>
+  <text x="74" y="46.5" fill="#12151C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="13.5">rifgggzzz_</text>
+</svg>
