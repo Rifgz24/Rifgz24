@@ -1,0 +1,57 @@
+<svg width="860" height="196" viewBox="0 0 860 196" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="boss-title boss-desc">
+  <title id="boss-title">Featured Shipped Project: TBDLER</title>
+  <desc id="boss-desc">TBDLER is a live Next.js 15 and TypeScript web app at tbdler.vercel.app for resolving TeraBox share links, browsing folders, previewing media, and exporting ZIP archives.</desc>
+  <defs>
+    <style>
+      .t-display { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; }
+      .t-body { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 500; }
+      .t-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- Hard offset shadow -->
+  <rect x="8" y="8" width="846" height="182" rx="10" fill="#09090B" />
+  <rect x="2" y="2" width="846" height="182" rx="10" fill="#16161A" stroke="#7A7A86" stroke-width="2.5" />
+
+  <!-- Left red cartridge spine (functional stage marker) -->
+  <path d="M2 12C2 6.477 6.477 2 12 2H46V184H12C6.477 184 2 179.523 2 174V12Z" fill="#FF6B4E" />
+  <line x1="46" y1="2" x2="46" y2="184" stroke="#7A7A86" stroke-width="2.5" />
+  <text x="24" y="96" text-anchor="middle" fill="#16161A" class="t-mono" font-size="12" transform="rotate(-90 24 96)" letter-spacing="1.2">FLAGSHIP</text>
+
+  <!-- Title and Live tag -->
+  <text x="72" y="52" fill="#FBF7EE" class="t-display" font-size="28" letter-spacing="-0.4">TBDLER</text>
+  <rect x="196" y="29" width="136" height="24" rx="4" fill="#FACC15" stroke="#7A7A86" stroke-width="1.8" />
+  <text x="264" y="45" text-anchor="middle" fill="#16161A" class="t-mono" font-size="11">LIVE ON VERCEL</text>
+
+  <!-- Domain cue on right -->
+  <rect x="650" y="26" width="174" height="28" rx="4" fill="#6CB4FF" stroke="#7A7A86" stroke-width="1.8" />
+  <text x="737" y="44" text-anchor="middle" fill="#16161A" class="t-mono" font-size="12">tbdler.vercel.app</text>
+
+  <!-- Plain concrete description (no em dash, no buzzwords) -->
+  <text x="72" y="82" fill="#C4BFB4" class="t-body" font-size="15">TeraBox share link resolver, nested folder browser, HLS media previewer, and ZIP exporter.</text>
+
+  <!-- Real architecture pipeline strip (4 solid blocks) -->
+  <g transform="translate(72, 102)">
+    <rect x="0" y="0" width="154" height="58" rx="6" fill="#222229" stroke="#7A7A86" stroke-width="1.8" />
+    <text x="14" y="23" fill="#FF6B4E" class="t-mono" font-size="10.5">01 / CLIENT</text>
+    <text x="14" y="43" fill="#FBF7EE" class="t-mono" font-size="12.5">Next.js 15 PWA</text>
+
+    <path d="M162 29H180M175 24L180 29L175 34" stroke="#FBF7EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <rect x="188" y="0" width="172" height="58" rx="6" fill="#222229" stroke="#7A7A86" stroke-width="1.8" />
+    <text x="202" y="23" fill="#6CB4FF" class="t-mono" font-size="10.5">02 / RESOLVER</text>
+    <text x="202" y="43" fill="#FBF7EE" class="t-mono" font-size="12.5">Multi-Cookie Pool</text>
+
+    <path d="M368 29H386M381 24L386 29L381 34" stroke="#FBF7EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <rect x="394" y="0" width="166" height="58" rx="6" fill="#222229" stroke="#7A7A86" stroke-width="1.8" />
+    <text x="408" y="23" fill="#FF6B4E" class="t-mono" font-size="10.5">03 / PROXY</text>
+    <text x="408" y="43" fill="#FBF7EE" class="t-mono" font-size="12.5">HMAC + SSRF Guard</text>
+
+    <path d="M568 29H586M581 24L586 29L581 34" stroke="#FBF7EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <rect x="594" y="0" width="158" height="58" rx="6" fill="#222229" stroke="#7A7A86" stroke-width="1.8" />
+    <text x="608" y="23" fill="#6CB4FF" class="t-mono" font-size="10.5">04 / OUTPUT</text>
+    <text x="608" y="43" fill="#FBF7EE" class="t-mono" font-size="12.5">Media / 2MB ZIP</text>
+  </g>
+</svg>
