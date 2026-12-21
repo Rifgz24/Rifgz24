@@ -71,3 +71,7 @@
   <a href="https://github.com/Rifgz24"><img src="https://img.shields.io/badge/GitHub-Rifgz24-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="https://github.com/Rifgz24/Rifgz24/discussions"><img src="https://img.shields.io/badge/Discussions-Say_Hi-818cf8?style=for-the-badge&logo=github&logoColor=white" alt="Discussions" /></a>
 </p>
+
+---
+
+<p align="center"><sub>Thanks for stopping by — feel free to start a discussion or open a PR.</sub></p>
