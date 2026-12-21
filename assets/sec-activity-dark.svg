@@ -1,0 +1,9 @@
+<svg width="860" height="50" viewBox="0 0 860 50" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="03 ACTIVITY &amp; CONTRIBUTIONS">
+  <title>03 ACTIVITY &amp; CONTRIBUTIONS</title>
+  <rect x="6" y="6" width="848" height="40" rx="8" fill="#070A0F" />
+  <rect x="2" y="2" width="848" height="40" rx="8" fill="#222C3D" stroke="#647694" stroke-width="2" />
+  <rect x="12" y="10" width="34" height="24" rx="5" fill="#FFD43B" stroke="#647694" stroke-width="1.6" />
+  <text x="29" y="26.5" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="12">03</text>
+  <text x="58" y="27" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="15.5" letter-spacing="0.3">ACTIVITY &amp; CONTRIBUTIONS</text>
+  <text x="832" y="26" text-anchor="end" fill="#C4CFDF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="11">178 COMMITS IN 12 MONTHS</text>
+</svg>

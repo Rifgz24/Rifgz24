@@ -1,0 +1,7 @@
+<svg width="206" height="50" viewBox="0 0 206 50" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open live TBDLER web application">
+  <title>Open live TBDLER web application</title>
+  <rect x="6" y="6" width="196" height="40" rx="8" fill="#070A0F" />
+  <rect x="2" y="2" width="196" height="40" rx="8" fill="#2CE59B" stroke="#647694" stroke-width="2" />
+  <polygon points="18,14 31,22 18,30" fill="#12151C" />
+  <text x="112" y="27" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="12" letter-spacing="0.4">LIVE DEMO: TBDLER</text>
+</svg>

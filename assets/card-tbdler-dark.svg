@@ -1,48 +1,50 @@
-<svg width="860" height="206" viewBox="0 0 860 206" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tb-t tb-d">
-  <title id="tb-t">Flagship Ship: TBDLER live at tbdler.vercel.app</title>
-  <desc id="tb-d">TeraBox share link resolver, nested folder browser, HLS media previewer, and ZIP exporter built with Next.js 15 and TypeScript.</desc>
+<svg width="860" height="214" viewBox="0 0 860 214" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tb-t tb-d">
+  <title id="tb-t">Flagship Project: TBDLER live at tbdler.vercel.app</title>
+  <desc id="tb-d">TeraBox link resolver, nested folder browser, HLS media player, and ZIP exporter built with Next.js 15, TypeScript, and Tailwind CSS on Vercel Singapore.</desc>
 
-  <rect x="9" y="9" width="844" height="190" rx="12" fill="#FFD43B" />
-  <rect x="2" y="2" width="844" height="190" rx="12" fill="#23222C" stroke="#FFD43B" stroke-width="3" />
+  <rect x="8" y="8" width="846" height="200" rx="12" fill="#070A0F" />
+  <rect x="2" y="2" width="846" height="200" rx="12" fill="#19202C" stroke="#647694" stroke-width="2.2" />
 
-  <!-- Vivid Coral Top Cartridge Banner -->
-  <path d="M2 14C2 7.373 7.373 2 14 2H834C840.627 2 846 7.373 846 14V48H2V14Z" fill="#FF5252" stroke="#FFD43B" stroke-width="3" />
-  <text x="24" y="31" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="900" font-size="14" letter-spacing="0.6">BOSS CARTRIDGE // TBDLER</text>
+  <!-- Top bar -->
+  <path d="M2 14C2 7.373 7.373 2 14 2H836C842.627 2 848 7.373 848 14V46H2V14Z" fill="#222C3D" />
+  <line x1="2" y1="46" x2="848" y2="46" stroke="#647694" stroke-width="2" />
 
-  <!-- Bright Mint LIVE tag -->
-  <rect x="598" y="12" width="228" height="26" rx="5" fill="#2CE59B" stroke="#111114" stroke-width="2" />
-  <text x="712" y="29.5" text-anchor="middle" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="12">LIVE: TBDLER.VERCEL.APP</text>
+  <rect x="20" y="13" width="90" height="22" rx="5" fill="#6FA3FF" stroke="#647694" stroke-width="1.5" />
+  <text x="65" y="28" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11">FLAGSHIP</text>
+  <text x="124" y="29" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="16">TBDLER</text>
 
-  <!-- Clear description -->
-  <text x="24" y="80" fill="#FFFDF5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="18">TeraBox Link Resolver, Folder Browser, Media Player, and ZIP Exporter</text>
-  <text x="24" y="102" fill="#DDD8CC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="14">Built with Next.js 15 App Router, TypeScript 5, Tailwind CSS, deployed on Vercel Singapore (sin1).</text>
+  <rect x="614" y="12" width="214" height="24" rx="5" fill="#2CE59B" stroke="#647694" stroke-width="1.6" />
+  <text x="721" y="28" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11.5">LIVE: TBDLER.VERCEL.APP</text>
 
-  <!-- 4 Bright Solid Pipeline Blocks -->
-  <g transform="translate(24, 118)">
-    <rect x="3" y="3" width="182" height="56" rx="7" fill="#111114" />
-    <rect x="0" y="0" width="182" height="56" rx="7" fill="#FFD43B" stroke="#111114" stroke-width="2.2" />
-    <text x="14" y="22" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10.5">01 / FRONTEND</text>
-    <text x="14" y="42" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="13">Next.js 15 PWA</text>
+  <text x="24" y="80" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="18">TeraBox Link Resolver, Folder Browser, Media Player, and ZIP Exporter</text>
+  <text x="24" y="103" fill="#C4CFDF" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="14">Next.js 15 App Router, TypeScript 5, Tailwind CSS, PWA, deployed on Vercel Singapore (sin1).</text>
 
-    <path d="M190 28H206M201 23L206 28L201 33" stroke="#FFD43B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- 4 harmonized pipeline stages -->
+  <g transform="translate(24, 120)">
+    <rect x="0" y="0" width="182" height="60" rx="8" fill="#111620" stroke="#647694" stroke-width="1.8" />
+    <rect x="12" y="10" width="84" height="17" rx="4" fill="#FFD43B" />
+    <text x="54" y="22" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">01 CLIENT</text>
+    <text x="12" y="47" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="13">Next.js 15 PWA</text>
 
-    <rect x="215" y="3" width="186" height="56" rx="7" fill="#111114" />
-    <rect x="212" y="0" width="186" height="56" rx="7" fill="#5CE1E6" stroke="#111114" stroke-width="2.2" />
-    <text x="226" y="22" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10.5">02 / RESOLVER</text>
-    <text x="226" y="42" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="13">Multi-Cookie Pool</text>
+    <path d="M190 30H206M201 25L206 30L201 35" stroke="#C4CFDF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
-    <path d="M406 28H422M417 23L422 28L417 33" stroke="#FFD43B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="214" y="0" width="186" height="60" rx="8" fill="#111620" stroke="#647694" stroke-width="1.8" />
+    <rect x="226" y="10" width="96" height="17" rx="4" fill="#6FA3FF" />
+    <text x="274" y="22" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">02 RESOLVER</text>
+    <text x="226" y="47" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="13">Multi-Cookie Pool</text>
 
-    <rect x="431" y="3" width="182" height="56" rx="7" fill="#111114" />
-    <rect x="428" y="0" width="182" height="56" rx="7" fill="#FF5252" stroke="#111114" stroke-width="2.2" />
-    <text x="442" y="22" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10.5">03 / PROXY</text>
-    <text x="442" y="42" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="13">HMAC + SSRF Guard</text>
+    <path d="M408 30H424M419 25L424 30L419 35" stroke="#C4CFDF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
-    <path d="M618 28H634M629 23L634 28L629 33" stroke="#FFD43B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="432" y="0" width="182" height="60" rx="8" fill="#111620" stroke="#647694" stroke-width="1.8" />
+    <rect x="444" y="10" width="80" height="17" rx="4" fill="#FF6B6B" />
+    <text x="484" y="22" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">03 PROXY</text>
+    <text x="444" y="47" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="13">HMAC + SSRF Guard</text>
 
-    <rect x="643" y="3" width="158" height="56" rx="7" fill="#111114" />
-    <rect x="640" y="0" width="158" height="56" rx="7" fill="#2CE59B" stroke="#111114" stroke-width="2.2" />
-    <text x="654" y="22" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10.5">04 / STREAM</text>
-    <text x="654" y="42" fill="#111114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="13">HLS + 2MB ZIP</text>
+    <path d="M622 30H638M633 25L638 30L633 35" stroke="#C4CFDF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <rect x="646" y="0" width="156" height="60" rx="8" fill="#111620" stroke="#647694" stroke-width="1.8" />
+    <rect x="658" y="10" width="84" height="17" rx="4" fill="#2CE59B" />
+    <text x="700" y="22" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">04 STREAM</text>
+    <text x="658" y="47" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="13">HLS + 2MB ZIP</text>
   </g>
 </svg>
