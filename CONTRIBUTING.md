@@ -17,3 +17,7 @@ Co-authored-by: Name <id+username@users.noreply.github.com>
 ## Discussions
 
 Questions, ideas, and Q&A live in [GitHub Discussions](https://github.com/Rifgz24/Rifgz24/discussions).
+
+## Maintainers
+
+- [@Rifgz24](https://github.com/Rifgz24)
