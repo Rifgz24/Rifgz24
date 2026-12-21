@@ -1,0 +1,5 @@
+<svg width="800" height="24" viewBox="0 0 800 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="">
+  
+  <path d="M2 0H798V6C798 14.837 790.837 22 782 22H18C9.163 22 2 14.837 2 6V0Z" fill="#EFE9DA" />
+  <path d="M2 0V6C2 14.837 9.163 22 18 22H782C790.837 22 798 14.837 798 6V0" stroke="#12151C" stroke-width="2.5" fill="none" />
+</svg>
