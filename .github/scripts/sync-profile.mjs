@@ -258,20 +258,20 @@ function buildHero(mode) {
     <text x="190" y="137" fill="${t.blueTxt}" class="f-disp" font-size="17">Full-Stack Web &amp; Mobile Developer</text>
     <text x="190" y="161" fill="${t.muted}" class="f-body" font-size="14.5">Building production web apps, media tools, and Android utilities.</text>
 
-    <rect x="193" y="182" width="122" height="30" rx="6" fill="${t.shadow}" />
-    <rect x="190" y="179" width="122" height="30" rx="6" fill="${t.blue}" stroke="${t.border}" stroke-width="1.8" />
-    <text x="251" y="198.5" text-anchor="middle" fill="${t.blueFg}" class="f-mono" font-size="12">NEXT.JS 15</text>
+    <rect x="193" y="182" width="104" height="30" rx="6" fill="${t.shadow}" />
+    <rect x="190" y="179" width="104" height="30" rx="6" fill="${t.coral}" stroke="${t.border}" stroke-width="1.8" />
+    <text x="242" y="198.5" text-anchor="middle" fill="${t.coralFg}" class="f-mono" font-size="12">RUST</text>
 
-    <rect x="327" y="182" width="122" height="30" rx="6" fill="${t.shadow}" />
-    <rect x="324" y="179" width="122" height="30" rx="6" fill="${t.amber}" stroke="${t.border}" stroke-width="1.8" />
-    <text x="385" y="198.5" text-anchor="middle" fill="${t.amberFg}" class="f-mono" font-size="12">TYPESCRIPT</text>
+    <rect x="309" y="182" width="114" height="30" rx="6" fill="${t.shadow}" />
+    <rect x="306" y="179" width="114" height="30" rx="6" fill="${t.blue}" stroke="${t.border}" stroke-width="1.8" />
+    <text x="363" y="198.5" text-anchor="middle" fill="${t.blueFg}" class="f-mono" font-size="12">NEXT.JS</text>
 
-    <rect x="461" y="182" width="160" height="30" rx="6" fill="${t.shadow}" />
-    <rect x="458" y="179" width="160" height="30" rx="6" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
-    <text x="538" y="198.5" text-anchor="middle" fill="${t.ink}" class="f-mono" font-size="11.5">CAPACITOR / KOTLIN</text>
+    <rect x="435" y="182" width="132" height="30" rx="6" fill="${t.shadow}" />
+    <rect x="432" y="179" width="132" height="30" rx="6" fill="${t.amber}" stroke="${t.border}" stroke-width="1.8" />
+    <text x="498" y="198.5" text-anchor="middle" fill="${t.amberFg}" class="f-mono" font-size="12">TYPESCRIPT</text>
 
-    <rect x="632" y="179" width="144" height="30" rx="6" fill="${t.tray}" stroke="${t.border}" stroke-width="1.6" />
-    <text x="704" y="198.5" text-anchor="middle" fill="${t.muted}" class="f-mono" font-size="11.5">${totalContrib} / 12M</text>
+    <rect x="578" y="179" width="198" height="30" rx="6" fill="${t.tray}" stroke="${t.border}" stroke-width="1.6" />
+    <text x="677" y="198.5" text-anchor="middle" fill="${t.muted}" class="f-mono" font-size="11.5">${totalContrib} CONTRIBS / YR</text>
   </g>
 </svg>
 `;
@@ -424,8 +424,8 @@ function buildStackUnified(mode) {
   const t = THEMES[mode];
   const h = 234;
   const cols = [
-    ["WEB & FRONTEND", t.blue, t.blueFg, ["TypeScript & JavaScript", "Next.js 15 & React", "Vite, Tailwind & PWA"]],
-    ["MOBILE & ANDROID", t.amber, t.amberFg, ["Capacitor (Web + Android)", "Kotlin & Gradle (KTS)", "CameraSwitchPatch"]],
+    ["WEB & FRONTEND", t.blue, t.blueFg, ["TypeScript & JavaScript", "Next.js & React", "Vite, Tailwind & PWA"]],
+    ["SYSTEMS & MOBILE", t.amber, t.amberFg, ["Rust", "Capacitor (Web + Android)", "Kotlin & Gradle (KTS)"]],
     ["INFRA & TOOLING", t.mint, t.mintFg, ["Node.js, REST & GraphQL", "Vercel Edge (sin1)", "Git & GitHub Actions"]],
   ];
   // 3 x 240 + 2 x 18 = 756px (x=20..776, exact 18px symmetric padding!)
@@ -457,7 +457,7 @@ ${lines}
   <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
   <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">02</text>
   <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">TECHNICAL STACK</text>
-  <text x="776" y="28.5" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="11.5">WEB / MOBILE / INFRA</text>
+  <text x="776" y="28.5" text-anchor="end" fill="${t.muted}" font-family="${FONT_MONO}" font-weight="700" font-size="11.5">WEB / SYSTEMS / INFRA</text>
 
 ${blocks.join("\n")}
 </svg>
