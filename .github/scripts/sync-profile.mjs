@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
@@ -679,8 +680,15 @@ for (const m of ["light", "dark"]) {
   );
 }
 
+function svgVer(filename) {
+  const buf = fs.readFileSync(path.join(ASSETS_DIR, filename));
+  return crypto.createHash("sha256").update(buf).digest("hex").slice(0, 6);
+}
+
 function pic(base, alt, widthAttr, href = null) {
-  const inner = `<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${base}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/${base}-light.svg"><img src="./assets/${base}-light.svg" alt="${esc(alt)}" width="${widthAttr}"></picture>`;
+  const dv = svgVer(`${base}-dark.svg`);
+  const lv = svgVer(`${base}-light.svg`);
+  const inner = `<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${base}-dark.svg?v=${dv}"><source media="(prefers-color-scheme: light)" srcset="./assets/${base}-light.svg?v=${lv}"><img src="./assets/${base}-light.svg?v=${lv}" alt="${esc(alt)}" width="${widthAttr}"></picture>`;
   return href ? `<a href="${href}">${inner}</a>` : inner;
 }
 
