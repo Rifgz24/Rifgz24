@@ -2,123 +2,177 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img src="./assets/hero-light.svg" alt="rifgzAe (@Rifgz24) Bright Pop Retro Arcade Profile Cartridge" width="860" height="268" />
+    <img src="./assets/hero-light.svg" alt="rifgzAe (@Rifgz24) Full-Stack Web and Mobile Developer" width="860" height="252" />
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://tbdler.vercel.app"><img src="./assets/btn-play.svg" alt="Open TBDLER live app on Vercel" width="204" height="52" /></a>
-  <a href="#cartridge-shelf"><img src="./assets/btn-shelf.svg" alt="Jump to Cartridge Shelf projects" width="204" height="52" /></a>
-  <a href="#socials-and-co-op"><img src="./assets/btn-socials.svg" alt="Jump to Socials and Co-op links" width="204" height="52" /></a>
-  <a href="https://github.com/Rifgz24/Rifgz24/discussions/new?category=q-a&amp;title=Hi+rifgzAe!"><img src="./assets/btn-guestbook.svg" alt="Sign the guestbook in GitHub Discussions" width="204" height="52" /></a>
+  <a href="https://tbdler.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-demo-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-demo-light.svg" />
+      <img src="./assets/btn-demo-light.svg" alt="Open live TBDLER web application" width="206" height="50" />
+    </picture>
+  </a>
+  <a href="https://github.com/Rifgz24?tab=repositories">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-repos-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-repos-light.svg" />
+      <img src="./assets/btn-repos-light.svg" alt="Browse all GitHub repositories" width="206" height="50" />
+    </picture>
+  </a>
+  <a href="mailto:zorifki24@gmail.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" />
+      <img src="./assets/btn-email-light.svg" alt="Send email to zorifki24@gmail.com" width="206" height="50" />
+    </picture>
+  </a>
+  <a href="https://github.com/Rifgz24/Rifgz24/discussions">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-discuss-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-discuss-light.svg" />
+      <img src="./assets/btn-discuss-light.svg" alt="Open GitHub Discussions Q and A" width="206" height="50" />
+    </picture>
+  </a>
 </p>
 
-<br />
-
-## Cartridge Shelf
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-projects-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/sec-projects-light.svg" />
+    <img src="./assets/sec-projects-light.svg" alt="01 Featured Projects" width="860" height="50" />
+  </picture>
+</p>
 
 <p align="center">
   <a href="https://tbdler.vercel.app">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/card-tbdler-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/card-tbdler-light.svg" />
-      <img src="./assets/card-tbdler-light.svg" alt="TBDLER flagship web app card: Next.js 15 PWA, Multi-Cookie Pool, HMAC and SSRF Guard, HLS and 2MB ZIP" width="860" height="206" />
+      <img src="./assets/card-tbdler-light.svg" alt="Flagship Project TBDLER: Next.js 15 PWA, Multi-Cookie Pool, HMAC and SSRF Guard, HLS and 2MB ZIP" width="860" height="214" />
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Rifgz24/sci-calc"><img src="./assets/cart-scicalc.svg" alt="sci-calc: Scientific calculator for engineering and math on Web and Android" width="420" height="162" /></a>
-  <a href="https://github.com/Rifgz24/vega-providers"><img src="./assets/cart-vega.svg" alt="vega-providers: Modular TypeScript provider extensions" width="420" height="162" /></a>
+  <a href="https://github.com/Rifgz24/sci-calc">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-scicalc-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-scicalc-light.svg" />
+      <img src="./assets/proj-scicalc-light.svg" alt="sci-calc: Scientific calculator for engineering and math on Web and Android" width="424" height="166" />
+    </picture>
+  </a>
+  <a href="https://github.com/Rifgz24/vega-providers">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-vega-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-vega-light.svg" />
+      <img src="./assets/proj-vega-light.svg" alt="vega-providers: Modular provider extensions in TypeScript" width="424" height="166" />
+    </picture>
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Rifgz24/celebrate-template"><img src="./assets/cart-celebrate.svg" alt="celebrate-template: Editable birthday page with PIN lock and audio player" width="420" height="162" /></a>
-  <a href="https://github.com/Rifgz24/auto-subtitle-generator"><img src="./assets/cart-subtitles.svg" alt="auto-subtitle-generator: Browser-side subtitle generator in vanilla JavaScript" width="420" height="162" /></a>
+  <a href="https://github.com/Rifgz24/celebrate-template">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-celebrate-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-celebrate-light.svg" />
+      <img src="./assets/proj-celebrate-light.svg" alt="celebrate-template: Static celebration landing page with PIN lock and music player" width="424" height="166" />
+    </picture>
+  </a>
+  <a href="https://github.com/Rifgz24/auto-subtitle-generator">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-subtitles-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-subtitles-light.svg" />
+      <img src="./assets/proj-subtitles-light.svg" alt="auto-subtitle-generator: Browser-side subtitle generation utility" width="424" height="166" />
+    </picture>
+  </a>
 </p>
-
-<details>
-<summary><strong>Inspect TBDLER architecture, Android patch, and full toolbelt</strong></summary>
-
-<br />
-
-**TBDLER Architecture** ([Live app](https://tbdler.vercel.app) / [Repo](https://github.com/Rifgz24/TBDLER))
-- Resolves TeraBox share links via `/api/resolve` and `/api/folder` on Vercel Singapore (`sin1`) with `jsToken` and folder caching.
-- Rotates requests through a multi-cookie failover pool with cooldowns, fronted by rate limiting and optional Cloudflare Turnstile.
-- Serves media and ZIP folder archives through an HMAC-signed proxy with SSRF guards, using 302 pre-signed CDN playback and a 2 MB chunked relay fallback.
-
-**Bonus Android Module**
-- [**CameraSwitchPatch**](https://github.com/Rifgz24/CameraSwitchPatch): Kotlin and Gradle (`build.gradle.kts`) Android module for camera switch patching.
-
-**Toolbelt**
-
-| Domain | Stack Used Across Shipped Repos |
-| --- | --- |
-| **Web Apps** | TypeScript, JavaScript, Next.js 15, React, Vite, Tailwind CSS, HTML5, CSS3, PWA |
-| **Mobile & Android** | Capacitor, Kotlin, Gradle (`build.gradle.kts`) |
-| **Shipping & Tooling** | Node.js, Vercel (`sin1`), Git, GitHub Actions |
-
-</details>
-
-<br />
-
-## Socials and Co-op
 
 <p align="center">
-  <a href="https://instagram.com/rifgz.ae"><img src="./assets/soc-instagram.svg" alt="Instagram @rifgz.ae" width="166" height="58" /></a>
-  <a href="https://tiktok.com/@rifgz_"><img src="./assets/soc-tiktok.svg" alt="TikTok @rifgz_" width="166" height="58" /></a>
-  <a href="#direct-handles"><img src="./assets/soc-discord.svg" alt="Discord handle rifgggzzz_" width="166" height="58" /></a>
-  <a href="https://t.me/lumiii01"><img src="./assets/soc-telegram.svg" alt="Telegram @lumiii01" width="166" height="58" /></a>
-  <a href="mailto:zorifki24@gmail.com"><img src="./assets/soc-email.svg" alt="Email zorifki24@gmail.com" width="166" height="58" /></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/sec-stack-light.svg" />
+    <img src="./assets/sec-stack-light.svg" alt="02 Technical Stack and Modules" width="860" height="50" />
+  </picture>
 </p>
 
-### Direct Handles
+<p align="center">
+  <a href="https://github.com/Rifgz24/CameraSwitchPatch">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+      <img src="./assets/stack-light.svg" alt="Technical Stack: Web and Frontend, Mobile and Android including CameraSwitchPatch, Infra and Tooling" width="860" height="186" />
+    </picture>
+  </a>
+</p>
 
-```text
-Discord   : rifgggzzz_
-Instagram : https://instagram.com/rifgz.ae
-TikTok    : https://tiktok.com/@rifgz_
-Telegram  : https://t.me/lumiii01
-Email     : zorifki24@gmail.com
-```
-
-<details>
-<summary><strong>Drop a note in the Guestbook (GitHub Discussions)</strong></summary>
-
-<br />
-
-Have a question about any repo or want to say hi? Start a thread directly in [Rifgz24/Rifgz24 Discussions](https://github.com/Rifgz24/Rifgz24/discussions/new?category=q-a&title=Hi+rifgzAe!).
-
-</details>
-
-<br />
-
-## Arcade Scoreboard
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/sec-activity-light.svg" />
+    <img src="./assets/sec-activity-light.svg" alt="03 Activity and Contributions" width="860" height="50" />
+  </picture>
+</p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/contrib-light.svg" />
-    <img src="./assets/contrib-light.svg" alt="Verified 12-month GitHub contribution scoreboard for Rifgz24" width="860" height="204" />
+    <img src="./assets/contrib-light.svg" alt="Verified 12-month GitHub contribution graph for Rifgz24" width="860" height="198" />
   </picture>
 </p>
 
-<!-- ACTIVITY:START -->
-| Updated (UTC) | Repository | Language | Notes |
-| --- | --- | --- | --- |
-| 2026-12-21 | [Rifgz24/TBDLER](https://github.com/Rifgz24/TBDLER) | TypeScript | TeraBox link resolver, folder browser, media player, and ZIP exporter built with Next.js and TypeScript. |
-| 2026-12-21 | [Rifgz24/kernel-release](https://github.com/Rifgz24/kernel-release) | Plain | Repository updated |
-| 2026-12-18 | [Rifgz24/vega-providers](https://github.com/Rifgz24/vega-providers) | TypeScript | Repository updated |
-| 2026-10-07 | [Rifgz24/sci-calc](https://github.com/Rifgz24/sci-calc) | TypeScript | Repository updated |
-| 2026-10-02 | [Rifgz24/CameraSwitchPatch](https://github.com/Rifgz24/CameraSwitchPatch) | HTML | Repository updated |
-<!-- ACTIVITY:END -->
+<p align="center">
+  <a href="https://github.com/Rifgz24?tab=repositories">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/recent-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/recent-light.svg" />
+      <img src="./assets/recent-light.svg" alt="Recent repository updates across Rifgz24 public repos" width="860" height="238" />
+    </picture>
+  </a>
+</p>
 
-<details>
-<summary><strong>How this profile is wired</strong></summary>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-connect-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/sec-connect-light.svg" />
+    <img src="./assets/sec-connect-light.svg" alt="04 Connect and Socials" width="860" height="50" />
+  </picture>
+</p>
 
-<br />
-
-- Custom dual-theme SVGs switch cleanly between GitHub Light and Dark mode via native `&lt;picture&gt;` media queries.
-- Recent repository rows sync via [`.github/scripts/update-activity.mjs`](./.github/scripts/update-activity.mjs); optional daily GitHub Actions workflows live in [`docs/workflows/`](./docs/workflows/).
-
-</details>
+<p align="center">
+  <a href="https://instagram.com/rifgz.ae">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/soc-instagram-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/soc-instagram-light.svg" />
+      <img src="./assets/soc-instagram-light.svg" alt="Instagram @rifgz.ae" width="166" height="58" />
+    </picture>
+  </a>
+  <a href="https://tiktok.com/@rifgz_">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/soc-tiktok-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/soc-tiktok-light.svg" />
+      <img src="./assets/soc-tiktok-light.svg" alt="TikTok @rifgz_" width="166" height="58" />
+    </picture>
+  </a>
+  <a href="https://t.me/lumiii01">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/soc-telegram-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/soc-telegram-light.svg" />
+      <img src="./assets/soc-telegram-light.svg" alt="Telegram @lumiii01" width="166" height="58" />
+    </picture>
+  </a>
+  <a href="mailto:zorifki24@gmail.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/soc-email-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/soc-email-light.svg" />
+      <img src="./assets/soc-email-light.svg" alt="Email zorifki24@gmail.com" width="166" height="58" />
+    </picture>
+  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/soc-discord-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/soc-discord-light.svg" />
+    <img src="./assets/soc-discord-light.svg" alt="Discord handle rifgggzzz_" width="166" height="58" />
+  </picture>
+</p>
