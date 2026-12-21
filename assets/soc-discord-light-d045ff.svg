@@ -1,0 +1,14 @@
+<svg width="128" height="122" viewBox="0 0 128 122" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DISCORD: rifgggzzz_">
+  <title>DISCORD (rifgggzzz_)</title>
+  
+  <rect x="0" y="7" width="128" height="112" fill="#12151C" />
+  <rect x="0" y="2" width="128" height="112" fill="#FFFDF7" />
+  <rect x="0" y="2" width="128" height="44" fill="#FFF2BF" />
+  <line x1="0" y1="2" x2="128" y2="2" stroke="#12151C" stroke-width="2.2" />
+  <line x1="0" y1="46" x2="128" y2="46" stroke="#12151C" stroke-width="2" />
+  <line x1="0" y1="114" x2="128" y2="114" stroke="#12151C" stroke-width="2.2" />
+  
+  <g transform="translate(45.5, 61.5) scale(1.85)">
+    <path d="M16.9 4.2A14.5 14.5 0 0 0 13.3 3.1L12.9 3.9A13.4 13.4 0 0 0 7.1 3.9L6.7 3.1A14.5 14.5 0 0 0 3.1 4.2C0.9 7.6 0.3 10.9 0.6 14.1A14.8 14.8 0 0 0 5 16.4L5.9 14.9A9.6 9.6 0 0 1 4.5 14.2L4.8 13.9A10.4 10.4 0 0 0 15.2 13.9L15.5 14.2A9.6 9.6 0 0 1 14.1 14.9L15 16.4A14.8 14.8 0 0 0 19.4 14.1C19.8 10.4 18.7 7.1 16.9 4.2ZM6.8 12.1C5.9 12.1 5.2 11.3 5.2 10.3C5.2 9.3 5.9 8.5 6.8 8.5C7.7 8.5 8.4 9.3 8.4 10.3C8.4 11.3 7.7 12.1 6.8 12.1ZM13.2 12.1C12.3 12.1 11.6 11.3 11.6 10.3C11.6 9.3 12.3 8.5 13.2 8.5C14.1 8.5 14.8 9.3 14.8 10.3C14.8 11.3 14.1 12.1 13.2 12.1Z" fill="#1E5EFF" />
+  </g>
+</svg>

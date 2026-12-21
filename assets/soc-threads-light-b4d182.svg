@@ -1,0 +1,14 @@
+<svg width="128" height="122" viewBox="0 0 128 122" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="THREADS: @rifgz.ae">
+  <title>THREADS (@rifgz.ae)</title>
+  
+  <rect x="0" y="7" width="128" height="112" fill="#12151C" />
+  <rect x="0" y="2" width="128" height="112" fill="#FFFDF7" />
+  <rect x="0" y="2" width="128" height="44" fill="#FFF2BF" />
+  <line x1="0" y1="2" x2="128" y2="2" stroke="#12151C" stroke-width="2.2" />
+  <line x1="0" y1="46" x2="128" y2="46" stroke="#12151C" stroke-width="2" />
+  <line x1="0" y1="114" x2="128" y2="114" stroke="#12151C" stroke-width="2.2" />
+  
+  <g transform="translate(45.5, 61.5) scale(1.85)">
+    <circle cx="10" cy="10" r="8.2" stroke="#B45309" stroke-width="1.9" fill="none" /><path d="M13.2 9.5C13.2 7.6 11.9 6.5 10 6.5C8 6.5 6.8 7.8 6.8 9.8C6.8 11.7 8 13 9.9 13C11.4 13 12.6 12.2 13 10.9M13.2 9.5V11.2C13.2 12.3 13.8 13 14.8 13" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" fill="none" />
+  </g>
+</svg>
