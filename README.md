@@ -34,3 +34,9 @@
 | [**sci-calc**](https://github.com/Rifgz24/sci-calc) | Scientific calculator web app | TypeScript |
 | [**celebrate-template**](https://github.com/Rifgz24/celebrate-template) | Lightweight web template for celebrating special occasions | HTML, CSS |
 | [**CameraSwitchPatch**](https://github.com/Rifgz24/CameraSwitchPatch) | Camera switch utility patch | HTML |
+## GitHub Stats
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=Rifgz24&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="Rifgz24 GitHub Stats" height="170" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Rifgz24&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="Rifgz24 Top Languages" height="170" />
+</p>
