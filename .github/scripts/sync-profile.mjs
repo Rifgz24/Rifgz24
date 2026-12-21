@@ -277,7 +277,16 @@ function buildHero(mode) {
 `;
 }
 
-function buildActionSlice(mode, filename, label, variant, iconSvg, title, idx) {
+const WRITTEN_FILES = new Map();
+
+function saveSvg(base, mode, svgContent) {
+  const hash = crypto.createHash("sha256").update(svgContent, "utf8").digest("hex").slice(0, 6);
+  const filename = `${base}-${mode}-${hash}.svg`;
+  fs.writeFileSync(path.join(ASSETS_DIR, filename), svgContent, "utf8");
+  WRITTEN_FILES.set(`${base}:${mode}`, filename);
+}
+
+function buildActionSlice(mode, base, label, variant, iconSvg, title, idx) {
   // 4 x 25% (200px each = 800px), flush outer x=2..794 (792px = 4*189 + 3*12 gaps)
   const t = THEMES[mode];
   const h = 54;
@@ -305,7 +314,7 @@ function buildActionSlice(mode, filename, label, variant, iconSvg, title, idx) {
   <text x="${bx + bw / 2 + 12}" y="29" text-anchor="middle" fill="${fg}" font-family="${FONT_MONO}" font-weight="800" font-size="12.5" letter-spacing="0.3">${el}</text>
 </svg>
 `;
-  fs.writeFileSync(path.join(ASSETS_DIR, filename), svg, "utf8");
+  saveSvg(base, mode, svg);
 }
 
 function renderRepoPanel(t, repo, idx, px, py, pw, ph, isFull) {
@@ -534,7 +543,7 @@ ${legendRects}
 }
 
 // Unified Card 04: Header + ALL 5 Social tiles (Instagram, TikTok, Discord, Telegram, Email) in ONE card (5 x 20% horizontal, ZERO vertical seam!)
-function buildConnectUnifiedSlice(mode, filename, platform, handle, variant, iconSvg, idx) {
+function buildConnectUnifiedSlice(mode, base, platform, handle, variant, iconSvg, idx) {
   const t = THEMES[mode];
   const w = 160;
   const h = 134;
@@ -601,7 +610,7 @@ function buildConnectUnifiedSlice(mode, filename, platform, handle, variant, ico
   <text x="${tx + 43}" y="98" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="700" font-size="11.5">${eh}</text>
 </svg>
 `;
-  fs.writeFileSync(path.join(ASSETS_DIR, filename), svg, "utf8");
+  saveSvg(base, mode, svg);
 }
 
 // Clear stale assets
@@ -610,27 +619,27 @@ for (const f of fs.readdirSync(ASSETS_DIR)) {
 }
 
 for (const m of ["light", "dark"]) {
-  fs.writeFileSync(path.join(ASSETS_DIR, `hero-${m}.svg`), buildHero(m), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, `stack-${m}.svg`), buildStackUnified(m), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, `contrib-${m}.svg`), buildContribUnified(m), "utf8");
+  saveSvg("hero", m, buildHero(m));
+  saveSvg("stack", m, buildStackUnified(m));
+  saveSvg("contrib", m, buildContribUnified(m));
 
   buildActionSlice(
-    m, `btn-demo-${m}.svg`, "LIVE: TBDLER", "mint",
+    m, "btn-demo", "LIVE: TBDLER", "mint",
     '<polygon points="2,2 14,10 2,18" fill="CURRENT" />',
     "Open live TBDLER app", 0
   );
   buildActionSlice(
-    m, `btn-repos-${m}.svg`, "ALL REPOS", "amber",
+    m, "btn-repos", "ALL REPOS", "amber",
     '<rect x="2" y="2" width="14" height="16" rx="2" stroke="CURRENT" stroke-width="2.2" fill="none" /><line x1="5" y1="7" x2="13" y2="7" stroke="CURRENT" stroke-width="2" />',
     "Browse all GitHub repositories", 1
   );
   buildActionSlice(
-    m, `btn-email-${m}.svg`, "EMAIL ME", "blue",
+    m, "btn-email", "EMAIL ME", "blue",
     '<rect x="1" y="3" width="18" height="14" rx="2.5" stroke="CURRENT" stroke-width="2.1" fill="none" /><path d="M2.5 5L10 11L17.5 5" stroke="CURRENT" stroke-width="2" fill="none" />',
     "Email zorifki24@gmail.com", 2
   );
   buildActionSlice(
-    m, `btn-discuss-${m}.svg`, "DISCUSSIONS", "coral",
+    m, "btn-discuss", "DISCUSSIONS", "coral",
     '<path d="M2 3C2 1.895 2.895 1 4 1H14C15.105 1 16 1.895 16 3V10C16 11.105 15.105 12 14 12H8L4 15.5V12H4C2.895 12 2 11.105 2 10V3Z" fill="CURRENT" /><path d="M17.5 6H18.5C19.328 6 20 6.672 20 7.5V13.5C20 14.328 19.328 15 18.5 15H17.5V18L14 15H10" stroke="CURRENT" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
     "Open GitHub Discussions", 3
   );
@@ -640,61 +649,44 @@ for (const m of ["light", "dark"]) {
     const r2 = pinnedRepos[i + 1];
     const isFirstRow = i === 0;
     if (r2) {
-      fs.writeFileSync(
-        path.join(ASSETS_DIR, `pinned-${slugify(r1.name)}-${m}.svg`),
-        buildPinnedUnifiedSlice(m, r1, i, "left", isFirstRow, pinnedRepos.length),
-        "utf8"
-      );
-      fs.writeFileSync(
-        path.join(ASSETS_DIR, `pinned-${slugify(r2.name)}-${m}.svg`),
-        buildPinnedUnifiedSlice(m, r2, i + 1, "right", isFirstRow, pinnedRepos.length),
-        "utf8"
-      );
+      saveSvg(`pinned-${slugify(r1.name)}`, m, buildPinnedUnifiedSlice(m, r1, i, "left", isFirstRow, pinnedRepos.length));
+      saveSvg(`pinned-${slugify(r2.name)}`, m, buildPinnedUnifiedSlice(m, r2, i + 1, "right", isFirstRow, pinnedRepos.length));
     } else {
-      fs.writeFileSync(
-        path.join(ASSETS_DIR, `pinned-${slugify(r1.name)}-${m}.svg`),
-        buildPinnedUnifiedSlice(m, r1, i, "full", isFirstRow, pinnedRepos.length),
-        "utf8"
-      );
+      saveSvg(`pinned-${slugify(r1.name)}`, m, buildPinnedUnifiedSlice(m, r1, i, "full", isFirstRow, pinnedRepos.length));
     }
   }
 
   buildConnectUnifiedSlice(
-    m, `soc-instagram-${m}.svg`, "INSTAGRAM", "@rifgz.ae", "coral",
+    m, "soc-instagram", "INSTAGRAM", "@rifgz.ae", "coral",
     '<rect x="1" y="1" width="18" height="18" rx="5" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="10" cy="10" r="4" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="15" cy="5" r="1.3" fill="CURRENT" />',
     0
   );
   buildConnectUnifiedSlice(
-    m, `soc-tiktok-${m}.svg`, "TIKTOK", "@rifgz_", "amber",
+    m, "soc-tiktok", "TIKTOK", "@rifgz_", "amber",
     '<path d="M12.5 2V13.8C12.5 16 10.8 17.6 8.6 17.6C6.4 17.6 4.8 16 4.8 13.8C4.8 11.6 6.4 10 8.6 10H9.4V12.4H8.6C7.8 12.4 7.2 13 7.2 13.8C7.2 14.6 7.8 15.2 8.6 15.2C9.4 15.2 10.1 14.6 10.1 13.8V2H12.5ZM12.5 4.2C13.6 5.8 15.2 6.8 17.2 6.9V9.3C15.3 9.2 13.7 8.4 12.5 7.2V4.2Z" fill="CURRENT" />',
     1
   );
   buildConnectUnifiedSlice(
-    m, `soc-discord-${m}.svg`, "DISCORD", "rifgggzzz_", "header",
+    m, "soc-discord", "DISCORD", "rifgggzzz_", "header",
     '<rect x="1.5" y="4" width="17" height="12" rx="4" stroke="CURRENT" stroke-width="2" fill="none" /><circle cx="7.5" cy="10" r="1.6" fill="CURRENT" /><circle cx="12.5" cy="10" r="1.6" fill="CURRENT" />',
     2
   );
   buildConnectUnifiedSlice(
-    m, `soc-telegram-${m}.svg`, "TELEGRAM", "@lumiii01", "blue",
+    m, "soc-telegram", "TELEGRAM", "@lumiii01", "blue",
     '<polygon points="18,2 1.5,9 7.8,11.6 15.6,5 9.8,12.8 9.8,17.5 12.8,14.2 16,16.8" fill="CURRENT" />',
     3
   );
   buildConnectUnifiedSlice(
-    m, `soc-email-${m}.svg`, "EMAIL", "zorifki24", "mint",
+    m, "soc-email", "EMAIL", "zorifki24", "mint",
     '<rect x="1" y="3.5" width="18" height="13" rx="2.5" stroke="CURRENT" stroke-width="2" fill="none" /><path d="M2 5L10 11L18 5" stroke="CURRENT" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />',
     4
   );
 }
 
-function svgVer(filename) {
-  const buf = fs.readFileSync(path.join(ASSETS_DIR, filename));
-  return crypto.createHash("sha256").update(buf).digest("hex").slice(0, 6);
-}
-
 function pic(base, alt, widthAttr, href = null) {
-  const dv = svgVer(`${base}-dark.svg`);
-  const lv = svgVer(`${base}-light.svg`);
-  const inner = `<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${base}-dark.svg?v=${dv}"><source media="(prefers-color-scheme: light)" srcset="./assets/${base}-light.svg?v=${lv}"><img src="./assets/${base}-light.svg?v=${lv}" alt="${esc(alt)}" width="${widthAttr}"></picture>`;
+  const df = WRITTEN_FILES.get(`${base}:dark`);
+  const lf = WRITTEN_FILES.get(`${base}:light`);
+  const inner = `<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${df}"><source media="(prefers-color-scheme: light)" srcset="./assets/${lf}"><img src="./assets/${lf}" alt="${esc(alt)}" width="${widthAttr}"></picture>`;
   return href ? `<a href="${href}">${inner}</a>` : inner;
 }
 
