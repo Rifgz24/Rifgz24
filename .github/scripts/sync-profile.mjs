@@ -287,6 +287,7 @@ function buildActionSlice(mode, filename, label, variant, iconSvg, title, idx) {
     mint: [t.mint, t.mintFg],
     amber: [t.amber, t.amberFg],
     blue: [t.blue, t.blueFg],
+    coral: [t.coral, t.coralFg],
     card: [t.card, t.ink],
   };
   const [fill, fg] = styles[variant];
@@ -627,8 +628,8 @@ for (const m of ["light", "dark"]) {
     "Email zorifki24@gmail.com", 2
   );
   buildActionSlice(
-    m, `btn-discuss-${m}.svg`, "DISCUSSIONS", "card",
-    '<rect x="1" y="2" width="18" height="13" rx="3" stroke="CURRENT" stroke-width="2.1" fill="none" /><polygon points="5,15 5,20 10,15" fill="CURRENT" />',
+    m, `btn-discuss-${m}.svg`, "DISCUSSIONS", "coral",
+    '<path d="M2 3C2 1.895 2.895 1 4 1H14C15.105 1 16 1.895 16 3V10C16 11.105 15.105 12 14 12H8L4 15.5V12H4C2.895 12 2 11.105 2 10V3Z" fill="CURRENT" /><path d="M17.5 6H18.5C19.328 6 20 6.672 20 7.5V13.5C20 14.328 19.328 15 18.5 15H17.5V18L14 15H10" stroke="CURRENT" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
     "Open GitHub Discussions", 3
   );
 
