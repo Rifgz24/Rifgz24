@@ -1,20 +1,20 @@
-<svg width="200" height="134" viewBox="0 0 200 134" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="INSTAGRAM: @rifgz.ae">
+<svg width="160" height="134" viewBox="0 0 160 134" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="INSTAGRAM: @rifgz.ae">
   <title>INSTAGRAM @rifgz.ae</title>
   
-  <path d="M7 19C7 12.373 12.373 7 19 7H200V131H19C12.373 131 7 125.627 7 119V19Z" fill="#070A10" />
-  <path d="M2 14C2 7.373 7.373 2 14 2H200V126H14C7.373 126 2 120.627 2 114V14Z" fill="#1C2433" />
-  <path d="M2 14C2 7.373 7.373 2 14 2H200V46H2V14Z" fill="#253145" />
-  <line x1="2" y1="46" x2="200" y2="46" stroke="#6B7E9E" stroke-width="2" />
-  <path d="M200 2H14C7.373 2 2 7.373 2 14V114C2 120.627 7.373 126 14 126H200" stroke="#6B7E9E" stroke-width="2.2" fill="none" />
+  <path d="M7 19C7 12.373 12.373 7 19 7H160V131H19C12.373 131 7 125.627 7 119V19Z" fill="#070A10" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H160V126H14C7.373 126 2 120.627 2 114V14Z" fill="#1C2433" />
+  <path d="M2 14C2 7.373 7.373 2 14 2H160V46H2V14Z" fill="#253145" />
+  <line x1="2" y1="46" x2="160" y2="46" stroke="#6B7E9E" stroke-width="2" />
+  <path d="M160 2H14C7.373 2 2 7.373 2 14V114C2 120.627 7.373 126 14 126H160" stroke="#6B7E9E" stroke-width="2.2" fill="none" />
   
   <rect x="20" y="12" width="34" height="24" rx="5" fill="#FFD43B" stroke="#6B7E9E" stroke-width="1.6" />
   <text x="37" y="28.5" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="12">04</text>
-  <text x="66" y="29.5" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="0.3">CONNECT</text>
-  <rect x="20" y="60" width="174" height="50" rx="8" fill="#151C29" stroke="#6B7E9E" stroke-width="1.8" />
-  <rect x="30" y="69" width="32" height="32" rx="6" fill="#FF6B6B" stroke="#6B7E9E" stroke-width="1.5" />
-  <g transform="translate(36, 75)">
+  <text x="64" y="29.5" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="15.5" letter-spacing="0.2">CONNECT</text>
+  <rect x="20" y="60" width="134" height="50" rx="8" fill="#151C29" stroke="#6B7E9E" stroke-width="1.8" />
+  <rect x="28" y="71" width="28" height="28" rx="6" fill="#FF6B6B" stroke="#6B7E9E" stroke-width="1.4" />
+  <g transform="translate(33, 76) scale(0.9)">
     <rect x="1" y="1" width="18" height="18" rx="5" stroke="#12151C" stroke-width="2" fill="none" /><circle cx="10" cy="10" r="4" stroke="#12151C" stroke-width="2" fill="none" /><circle cx="15" cy="5" r="1.3" fill="#12151C" />
   </g>
-  <text x="70" y="82" fill="#C8D3E3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="10">INSTAGRAM</text>
-  <text x="70" y="99" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="12.5">@rifgz.ae</text>
+  <text x="63" y="82" fill="#C8D3E3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="9.5">INSTAGRAM</text>
+  <text x="63" y="98" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5">@rifgz.ae</text>
 </svg>

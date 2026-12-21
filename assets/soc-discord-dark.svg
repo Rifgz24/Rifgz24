@@ -1,0 +1,18 @@
+<svg width="160" height="134" viewBox="0 0 160 134" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DISCORD: rifgggzzz_">
+  <title>DISCORD rifgggzzz_</title>
+  
+  <rect x="0" y="7" width="160" height="124" fill="#070A10" />
+  <rect x="0" y="2" width="160" height="124" fill="#1C2433" />
+  <rect x="0" y="2" width="160" height="44" fill="#253145" />
+  <line x1="0" y1="2" x2="160" y2="2" stroke="#6B7E9E" stroke-width="2.2" />
+  <line x1="0" y1="46" x2="160" y2="46" stroke="#6B7E9E" stroke-width="2" />
+  <line x1="0" y1="126" x2="160" y2="126" stroke="#6B7E9E" stroke-width="2.2" />
+  
+  <rect x="11" y="60" width="134" height="50" rx="8" fill="#151C29" stroke="#6B7E9E" stroke-width="1.8" />
+  <rect x="19" y="71" width="28" height="28" rx="6" fill="#253145" stroke="#6B7E9E" stroke-width="1.4" />
+  <g transform="translate(24, 76) scale(0.9)">
+    <rect x="1.5" y="4" width="17" height="12" rx="4" stroke="#F8FAFC" stroke-width="2" fill="none" /><circle cx="7.5" cy="10" r="1.6" fill="#F8FAFC" /><circle cx="12.5" cy="10" r="1.6" fill="#F8FAFC" />
+  </g>
+  <text x="54" y="82" fill="#C8D3E3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="9.5">DISCORD</text>
+  <text x="54" y="98" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5">rifgggzzz_</text>
+</svg>
