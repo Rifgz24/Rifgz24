@@ -248,8 +248,8 @@ function buildHero(mode) {
   <rect x="38" y="18" width="12" height="12" rx="3" fill="${t.amber}" stroke="${t.border}" stroke-width="1.5" />
   <text x="62" y="28.5" fill="${t.ink}" class="f-mono" font-size="12" letter-spacing="0.5">DEVELOPER PROFILE / GITHUB.COM/RIFGZ24</text>
 
-  <rect x="636" y="12" width="140" height="24" rx="5" fill="${t.mint}" stroke="${t.border}" stroke-width="1.6" />
-  <text x="706" y="28" text-anchor="middle" fill="${t.mintFg}" class="f-mono" font-size="11">ACTIVE SINCE ${sinceYear}</text>
+  <rect x="592" y="12" width="184" height="24" rx="5" fill="${t.mint}" stroke="${t.border}" stroke-width="1.6" />
+  <text x="684" y="28" text-anchor="middle" fill="${t.mintFg}" class="f-mono" font-size="11">ACTIVE SINCE ${sinceYear}</text>
 
   <g class="e1">
     <rect x="32" y="74" width="132" height="132" rx="10" fill="${t.amber}" stroke="${t.border}" stroke-width="2" />
@@ -383,8 +383,8 @@ function buildPinnedUnifiedSlice(mode, repo, idx, side, includeHeader, totalPinn
   <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
   <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">01</text>
   <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">PINNED PROJECTS</text>
-  <rect x="630" y="12" width="146" height="24" rx="5" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="703" y="28" text-anchor="middle" fill="${t.blueFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${countLabel}</text>`
+  <rect x="592" y="12" width="184" height="24" rx="5" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
+  <text x="684" y="28" text-anchor="middle" fill="${t.blueFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${countLabel}</text>`
       : "";
 
     return `<svg width="800" height="${h}" viewBox="0 0 800 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="01 Pinned Projects: ${esc(repo.name)}">
@@ -422,8 +422,8 @@ ${renderRepoPanel(t, repo, idx, 20, py, 368, ph, false)}
   const headerSvg = includeHeader
     ? `<path d="M0 2H382C388.627 2 394 7.373 394 14V46H0V2Z" fill="${t.header}" />
   <line x1="0" y1="46" x2="394" y2="46" stroke="${t.border}" stroke-width="2" />
-  <rect x="230" y="12" width="146" height="24" rx="5" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="303" y="28" text-anchor="middle" fill="${t.blueFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${countLabel}</text>`
+  <rect x="192" y="12" width="184" height="24" rx="5" fill="${t.blue}" stroke="${t.border}" stroke-width="1.5" />
+  <text x="284" y="28" text-anchor="middle" fill="${t.blueFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${countLabel}</text>`
     : "";
 
   return `<svg width="400" height="${h}" viewBox="0 0 400 ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinned Project: ${esc(repo.name)}">
@@ -476,8 +476,8 @@ ${lines}
   <rect x="20" y="12" width="34" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
   <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">02</text>
   <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">TECHNICAL STACK</text>
-  <rect x="594" y="12" width="182" height="24" rx="5" fill="${t.coral}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="685" y="28" text-anchor="middle" fill="${t.coralFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">WEB / SYSTEMS / INFRA</text>
+  <rect x="592" y="12" width="184" height="24" rx="5" fill="${t.coral}" stroke="${t.border}" stroke-width="1.5" />
+  <text x="684" y="28" text-anchor="middle" fill="${t.coralFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">WEB / SYSTEMS / INFRA</text>
 
 ${blocks.join("\n")}
 </svg>
@@ -536,8 +536,8 @@ function buildContribUnified(mode) {
   <text x="37" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">03</text>
   <text x="66" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="16" letter-spacing="0.3">CONTRIBUTIONS</text>
 
-  <rect x="596" y="12" width="180" height="24" rx="5" fill="${t.mint}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="686" y="28" text-anchor="middle" fill="${t.mintFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${totalContrib} IN 12 MONTHS</text>
+  <rect x="592" y="12" width="184" height="24" rx="5" fill="${t.mint}" stroke="${t.border}" stroke-width="1.5" />
+  <text x="684" y="28" text-anchor="middle" fill="${t.mintFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">${totalContrib} IN 12 MONTHS</text>
 
   <rect x="20" y="62" width="756" height="146" rx="9" fill="${t.tray}" stroke="${t.border}" stroke-width="1.8" />
 
@@ -599,6 +599,18 @@ function buildSocialCard(mode, base, platform, handle, variant, iconSvg, colIdx)
   <rect x="20" y="12" width="32" height="24" rx="5" fill="${t.amber}" stroke="${t.border}" stroke-width="1.6" />
   <text x="36" y="28.5" text-anchor="middle" fill="${t.amberFg}" font-family="${FONT_MONO}" font-weight="800" font-size="12">04</text>
   <text x="60" y="29.5" fill="${t.ink}" font-family="${FONT_SANS}" font-weight="800" font-size="15.5" letter-spacing="0.2">CONNECT</text>`;
+  } else if (colIdx === 4) {
+    shell = `
+  <rect x="0" y="7" width="${w}" height="${cardH}" fill="${t.shadow}" />
+  <rect x="0" y="2" width="${w}" height="${cardH}" fill="${t.card}" />
+  <rect x="0" y="2" width="${w}" height="44" fill="${t.header}" />
+  <line x1="0" y1="2" x2="${w}" y2="2" stroke="${t.border}" stroke-width="2.2" />
+  <line x1="0" y1="46" x2="${w}" y2="46" stroke="${t.border}" stroke-width="2" />
+  <line x1="0" y1="${cardH + 2}" x2="${w}" y2="${cardH + 2}" stroke="${t.border}" stroke-width="2.2" />`;
+    // Left portion of unified 184px header pill (global x=592..656 -> local x=64..128)
+    headerContent = `
+  <path d="M64 17C64 14.239 66.239 12 69 12H128V36H69C66.239 36 64 33.761 64 31V17Z" fill="${t.mint}" />
+  <path d="M128 12H69C66.239 12 64 14.239 64 17V31C64 33.761 66.239 36 69 36H128" stroke="${t.border}" stroke-width="1.5" fill="none" />`;
   } else if (colIdx === 5) {
     shell = `
   <path d="M0 7H${sEdge - 12}C${sEdge - 5.373} 7 ${sEdge} 12.373 ${sEdge} 19V${cardH - 5}C${sEdge} ${cardH + 1.627} ${sEdge - 5.373} ${cardH + 7} ${sEdge - 12} ${cardH + 7}H0V7Z" fill="${t.shadow}" />
@@ -606,9 +618,11 @@ function buildSocialCard(mode, base, platform, handle, variant, iconSvg, colIdx)
   <path d="M0 2H${rEdge - 12}C${rEdge - 5.373} 2 ${rEdge} 7.373 ${rEdge} 14V46H0V2Z" fill="${t.header}" />
   <line x1="0" y1="46" x2="${rEdge}" y2="46" stroke="${t.border}" stroke-width="2" />
   <path d="M0 2H${rEdge - 12}C${rEdge - 5.373} 2 ${rEdge} 7.373 ${rEdge} 14V${cardH - 10}C${rEdge} ${cardH - 3.373} ${rEdge - 5.373} ${cardH + 2} ${rEdge - 12} ${cardH + 2}H0" stroke="${t.border}" stroke-width="2.2" fill="none" />`;
+    // Right portion of unified 184px header pill (global x=656..776 -> local x=0..120; center global x=684 -> local x=28)
     headerContent = `
-  <rect x="14" y="12" width="106" height="24" rx="5" fill="${t.mint}" stroke="${t.border}" stroke-width="1.5" />
-  <text x="67" y="28" text-anchor="middle" fill="${t.mintFg}" font-family="${FONT_MONO}" font-weight="800" font-size="10.5">6 CHANNELS</text>`;
+  <path d="M0 12H115C117.761 12 120 14.239 120 17V31C120 33.761 117.761 36 115 36H0V12Z" fill="${t.mint}" />
+  <path d="M0 12H115C117.761 12 120 14.239 120 17V31C120 33.761 117.761 36 115 36H0" stroke="${t.border}" stroke-width="1.5" fill="none" />
+  <text x="28" y="28" text-anchor="middle" fill="${t.mintFg}" font-family="${FONT_MONO}" font-weight="800" font-size="11">6 LINKS</text>`;
   } else {
     shell = `
   <rect x="0" y="7" width="${w}" height="${cardH}" fill="${t.shadow}" />

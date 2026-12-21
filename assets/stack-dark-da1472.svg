@@ -9,8 +9,8 @@
   <rect x="20" y="12" width="34" height="24" rx="5" fill="#FFD43B" stroke="#6B7E9E" stroke-width="1.6" />
   <text x="37" y="28.5" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="12">02</text>
   <text x="66" y="29.5" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="0.3">TECHNICAL STACK</text>
-  <rect x="594" y="12" width="182" height="24" rx="5" fill="#FF6B6B" stroke="#6B7E9E" stroke-width="1.5" />
-  <text x="685" y="28" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11">WEB / SYSTEMS / INFRA</text>
+  <rect x="592" y="12" width="184" height="24" rx="5" fill="#FF6B6B" stroke="#6B7E9E" stroke-width="1.5" />
+  <text x="684" y="28" text-anchor="middle" fill="#12151C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11">WEB / SYSTEMS / INFRA</text>
 
   <g>
     <rect x="20" y="62" width="240" height="146" rx="9" fill="#151C29" stroke="#6B7E9E" stroke-width="1.8" />

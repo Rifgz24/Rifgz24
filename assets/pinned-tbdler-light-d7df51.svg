@@ -5,8 +5,8 @@
   <path d="M0 2H382C388.627 2 394 7.373 394 14V226C394 232.627 388.627 238 382 238H0V2Z" fill="#FFFDF7" />
   <path d="M0 2H382C388.627 2 394 7.373 394 14V46H0V2Z" fill="#FFF2BF" />
   <line x1="0" y1="46" x2="394" y2="46" stroke="#12151C" stroke-width="2" />
-  <rect x="230" y="12" width="146" height="24" rx="5" fill="#1E5EFF" stroke="#12151C" stroke-width="1.5" />
-  <text x="303" y="28" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11">2 PINNED REPOS</text>
+  <rect x="192" y="12" width="184" height="24" rx="5" fill="#1E5EFF" stroke="#12151C" stroke-width="1.5" />
+  <text x="284" y="28" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="11">2 PINNED REPOS</text>
   <path d="M0 2H382C388.627 2 394 7.373 394 14V226C394 232.627 388.627 238 382 238H0" stroke="#12151C" stroke-width="2.2" fill="none" />
   <rect x="8" y="62" width="368" height="166" rx="9" fill="#F2F4F8" stroke="#12151C" stroke-width="1.8" />
   <rect x="22" y="76" width="82" height="22" rx="5" fill="#2CE59B" stroke="#12151C" stroke-width="1.4" />

@@ -8,6 +8,8 @@
   <line x1="0" y1="46" x2="128" y2="46" stroke="#6B7E9E" stroke-width="2" />
   <line x1="0" y1="158" x2="128" y2="158" stroke="#6B7E9E" stroke-width="2.2" />
   
+  <path d="M64 17C64 14.239 66.239 12 69 12H128V36H69C66.239 36 64 33.761 64 31V17Z" fill="#2CE59B" />
+  <path d="M128 12H69C66.239 12 64 14.239 64 17V31C64 33.761 66.239 36 69 36H128" stroke="#6B7E9E" stroke-width="1.5" fill="none" />
   <rect x="7" y="63" width="116" height="82" rx="9" fill="#070A10" />
   <rect x="4" y="60" width="116" height="82" rx="9" fill="#5CE1E6" stroke="#6B7E9E" stroke-width="2" />
   <rect x="47" y="68" width="30" height="30" rx="7" fill="#1C2433" stroke="#6B7E9E" stroke-width="1.5" />
