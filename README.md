@@ -43,3 +43,7 @@
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=Rifgz24&theme=tokyonight&hide_border=true&background=0d1117" alt="Rifgz24 Streak Stats" />
 </p>
+## Connect
+
+[![GitHub](https://img.shields.io/badge/GitHub-Rifgz24-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rifgz24)
+[![Discussions](https://img.shields.io/badge/Discussions-Say_Hi-818cf8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rifgz24/Rifgz24/discussions)
